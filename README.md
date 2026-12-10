@@ -65,7 +65,7 @@ esa deploy -e production                              # 读取 esa.toml
 - 新版验收通过后：给 ESA 站点加回 `nu1l.com/*`、`www.nu1l.com/*` 两条路由即切换主页，
   无需改 DNS（`esa route add -r "nu1l.com/*" -s nu1l.com`）。
 
-## 设计要点（v4）
+## 设计要点（v5）
 
 - 背景全纯前端：canvas 星云/星野 + 旋转线框地球（`SpaceCanvas.svelte`），里程碑等高线 SVG，无视频文件
 - **碳黑 + 磷光绿** security-ops 配色：`--acc #00e599` 主色、`--cy #00b3ff` 冷青辅色、
@@ -73,7 +73,8 @@ esa deploy -e production                              # 读取 esa.toml
   作为语义别名保留，组件一律走 token
 - 高亮色只做**自身透明度**渐变（`color-mix`），禁止色相之间互渐
 - 勾线（stroke-only）图形：线稿地球/等高线/`Icon.svelte` 图标集（无 emoji 图标）；
-  卡片 HUD 四角括线、hero CRT 扫描线 + 巡扫光带
+  卡片 HUD 四角括线。v5 移除 CRT 扫描线/巡扫光带/噪点纹理（评审反馈：马赛克感、累眼），
+  hero 网格降至 3.5% 透明度，背景只保留星云/星野/线框地球等平滑图层
 - 响应式覆盖 390 → 2560+（容器 1200/1440/1680/2000 断点，1920+ 字号与网格放大）
 - 深色默认 + 浅色主题（导航右侧切换，localStorage 持久化，白色 logo 在浅色下自动反色）
 - 视差滚动（GSAP 分层 scrub + 鼠标视差）、动态遮罩（`use:sweep` 标题扫光、地球径向遮罩、marquee 边缘遮罩）
