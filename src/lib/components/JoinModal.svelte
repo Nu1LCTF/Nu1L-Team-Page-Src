@@ -92,7 +92,7 @@
     max-height: 86vh;
     overflow-y: auto;
     border-radius: 22px;
-    background: linear-gradient(165deg, rgba(16, 25, 55, 0.92), rgba(6, 10, 28, 0.96));
+    background: linear-gradient(165deg, var(--card-a), var(--card-b));
     border: 1px solid var(--line-strong);
     box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(46, 123, 255, 0.25);
     animation: pop 0.45s var(--ease-out);

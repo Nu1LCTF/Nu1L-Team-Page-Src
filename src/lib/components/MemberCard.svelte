@@ -73,7 +73,7 @@
     height: 330px;
     padding: 30px 22px 22px;
     border-radius: 20px;
-    background: linear-gradient(165deg, rgba(18, 28, 62, 0.5), rgba(7, 11, 30, 0.68));
+    background: linear-gradient(165deg, var(--card-a), var(--card-b));
     border: 1px solid var(--line);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);

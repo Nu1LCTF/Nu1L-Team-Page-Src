@@ -1,6 +1,8 @@
 <script lang="ts">
   import { achievementYears, championCount, totalRecords, site } from '$lib/data';
   import { reveal } from '$lib/actions';
+  import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
+  import Icon from '$lib/components/Icon.svelte';
 
   let tab = $state<'all' | 'champion'>('all');
   let current = $state(achievementYears[0].time);
@@ -23,7 +25,9 @@
 </svelte:head>
 
 <section class="banner">
-  <img class="banner-bg" src="/images/bg/record_banner.png" alt="" aria-hidden="true" />
+  <div class="banner-globe" aria-hidden="true">
+    <SpaceCanvas variant="globe" hue="--ice" />
+  </div>
   <div class="veil"></div>
   <div class="container banner-inner" use:reveal>
     <span class="kicker">excellent record</span>
@@ -75,7 +79,7 @@
                   {#if r.score}
                     <span class="score" class:champion={r.isChampion}>
                       {#if r.isChampion}
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v4a5 5 0 01-5 5h-.4A6 6 0 0113 17.9V20h4v2H7v-2h4v-2.1A6 6 0 017.4 14H7a5 5 0 01-5-5V5h3V3zm0 4H4v2a3 3 0 003 3V7zm14 0v5a3 3 0 003-3V7h-3z"/></svg>
+                        <span class="t-ic"><Icon name="trophy" size={13} strokeWidth={2} /></span>
                       {/if}
                       {r.score}
                     </span>
@@ -102,8 +106,18 @@
     display: flex;
     align-items: center;
   }
-  .banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(3, 5, 18, 0.92) 15%, rgba(3, 5, 18, 0.5) 65%, rgba(3, 5, 18, 0.78)); }
+  .banner-globe {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 460px;
+    height: 460px;
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, black 35%, transparent 74%);
+    -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, black 35%, transparent 74%);
+  }
+  .veil { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(var(--veil), 0.92) 15%, rgba(var(--veil), 0.5) 65%, rgba(var(--veil), 0.78)); }
   .banner-inner { position: relative; z-index: 2; padding: 64px 0; }
   .banner-inner h1 { font-size: clamp(36px, 5vw, 56px); margin: 12px 0 8px; letter-spacing: 0.06em; }
   .en { font-size: 12px; letter-spacing: 0.3em; color: var(--muted); margin-bottom: 24px; }
@@ -125,10 +139,12 @@
   .tab:hover { color: var(--ink); border-color: var(--line-strong); }
   .tab.on {
     color: #fff;
-    background: linear-gradient(100deg, rgba(46, 123, 255, 0.85), rgba(191, 133, 255, 0.7));
+    background: linear-gradient(100deg, var(--blue), color-mix(in srgb, var(--blue) 60%, transparent));
     border-color: transparent;
-    box-shadow: 0 8px 24px -10px rgba(46, 123, 255, 0.8);
+    box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--blue) 80%, transparent);
   }
+  :global([data-theme='light']) .tab.on { background: var(--blue); }
+  .t-ic { display: inline-flex; }
   .shown { margin-left: auto; font-size: 12px; letter-spacing: 0.14em; color: var(--faint); }
 
   .layout { display: grid; grid-template-columns: 200px 1fr; gap: 26px; align-items: start; }
@@ -199,7 +215,7 @@
     padding: 12px 14px;
     border-radius: 12px;
     font-size: 15.5px;
-    color: rgba(220, 230, 245, 0.88);
+    color: color-mix(in srgb, var(--ink) 88%, transparent);
     animation: row-in 0.5s var(--ease-out) backwards;
     transition: background 0.25s;
     flex-wrap: wrap;
@@ -219,6 +235,14 @@
     text-shadow: 0 0 18px rgba(255, 194, 147, 0.5);
   }
   .none { color: var(--faint); padding: 30px 0; letter-spacing: 0.06em; }
+
+  @media (min-width: 1920px) {
+    .layout { grid-template-columns: 250px 1fr; gap: 34px; }
+    .panel li { font-size: 17px; padding: 14px 18px; }
+    .big-year { font-size: 96px; }
+    .banner-inner h1 { font-size: 64px; }
+    .year-btn .t { font-size: 17px; }
+  }
 
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }

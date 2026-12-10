@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { reveal } from '$lib/actions';
+  import { reveal, sweep } from '$lib/actions';
   import type { Snippet } from 'svelte';
 
   let {
@@ -11,7 +11,7 @@
 
 <div class="sec-head" use:reveal>
   <div class="bars"><i></i><i></i></div>
-  <h2>{zh}</h2>
+  <h2 use:sweep={{ delay: 120 }}>{zh}</h2>
   <span class="en">{en}</span>
   {#if actions}
     <div class="actions">{@render actions()}</div>

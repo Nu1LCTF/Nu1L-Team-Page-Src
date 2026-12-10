@@ -3,6 +3,7 @@
   import { members, memberMatches, TAG_FILTERS, TAG_LABELS, site } from '$lib/data';
   import { reveal } from '$lib/actions';
   import MemberCard from '$lib/components/MemberCard.svelte';
+  import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
 
   const join = getContext<{ open: () => void }>('join');
 
@@ -25,7 +26,9 @@
 </svelte:head>
 
 <section class="banner">
-  <img class="banner-bg" src="/images/bg/member-banner.png" alt="" aria-hidden="true" />
+  <div class="banner-globe" aria-hidden="true">
+    <SpaceCanvas variant="globe" hue="--ice" />
+  </div>
   <div class="veil"></div>
   <div class="container banner-inner" use:reveal>
     <span class="kicker">team members</span>
@@ -94,18 +97,21 @@
     display: flex;
     align-items: center;
   }
-  .banner-bg {
+  .banner-globe {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.55;
+    right: -60px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 440px;
+    height: 440px;
+    opacity: 0.5;
+    mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, black 35%, transparent 74%);
+    -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, black 35%, transparent 74%);
   }
   .veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, rgba(3, 5, 18, 0.9) 15%, rgba(3, 5, 18, 0.45) 65%, rgba(3, 5, 18, 0.75));
+    background: linear-gradient(100deg, rgba(var(--veil), 0.9) 15%, rgba(var(--veil), 0.45) 65%, rgba(var(--veil), 0.75));
   }
   .banner-inner { position: relative; z-index: 2; padding: 64px 0; }
   .banner-inner h1 {
@@ -141,7 +147,7 @@
     padding: 9px 16px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(3, 5, 18, 0.5);
+    background: rgba(var(--veil), 0.5);
     color: var(--faint);
     min-width: 240px;
     flex: 1;
@@ -177,17 +183,22 @@
   .fchip:hover { color: var(--ink); border-color: var(--line-strong); }
   .fchip.on {
     color: #fff;
-    background: linear-gradient(100deg, rgba(46, 123, 255, 0.85), rgba(25, 184, 216, 0.75));
+    background: linear-gradient(100deg, var(--blue), color-mix(in srgb, var(--blue) 62%, transparent));
     border-color: transparent;
-    box-shadow: 0 6px 20px -8px rgba(46, 123, 255, 0.7);
+    box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--blue) 70%, transparent);
   }
+  :global([data-theme='light']) .fchip.on { background: var(--blue); }
 
   .result-count { margin: 26px 4px 18px; font-size: 12px; letter-spacing: 0.14em; color: var(--faint); }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 22px;
+  }
+  @media (min-width: 1920px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+    .banner-inner h1 { font-size: 64px; }
   }
   .grid :global(.member-card) { width: 100%; }
 

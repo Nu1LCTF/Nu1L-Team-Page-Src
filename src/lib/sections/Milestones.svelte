@@ -4,6 +4,7 @@
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { milestones, site } from '$lib/data';
   import { reveal } from '$lib/actions';
+  import Icon from '$lib/components/Icon.svelte';
 
   let section: HTMLElement;
   let track: HTMLElement;
@@ -55,7 +56,20 @@
 </script>
 
 <section class="milestones" bind:this={section} id="milestones">
-  <img class="bg" bind:this={bg} src="/images/bg/milestone-bg.jpg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="bg" bind:this={bg} aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="contours">
+        <path d="M-40 620 C 240 560, 420 700, 720 640 S 1200 560, 1480 660" />
+        <path d="M-40 700 C 260 640, 460 780, 760 720 S 1240 640, 1480 740" />
+        <path d="M-40 780 C 280 720, 500 860, 800 800 S 1280 720, 1480 820" />
+        <path d="M-40 180 C 240 120, 420 260, 720 200 S 1200 120, 1480 220" />
+        <path d="M-40 260 C 260 200, 460 340, 760 280 S 1240 200, 1480 300" />
+        <circle cx="1180" cy="240" r="150" />
+        <circle cx="1180" cy="240" r="100" class="dash" />
+        <circle cx="220" cy="680" r="120" class="dash" />
+      </g>
+    </svg>
+  </div>
   <div class="veil" aria-hidden="true"></div>
 
   <div class="head container" use:reveal>
@@ -74,14 +88,9 @@
             <ul>
               {#each card.records as r}
                 <li>
-                  <img
-                    class="medal"
-                    src={String(r.order) === '1' ? '/images/icon-gj.png' : '/images/icon-jb.png'}
-                    alt={String(r.order) === '1' ? '冠军' : '名次'}
-                    width="24"
-                    height="24"
-                    loading="lazy"
-                  />
+                  <span class="medal" class:gold={String(r.order) === '1'}>
+                    <Icon name={String(r.order) === '1' ? 'trophy' : 'medal'} size={22} />
+                  </span>
                   {#if r.link}
                     <a href={r.link} target="_blank" rel="noopener">{r.title}<b>{r.suffix}</b>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -125,16 +134,23 @@
     inset: -4% -10%;
     width: 120%;
     height: 108%;
-    object-fit: cover;
-    opacity: 0.3;
+    opacity: 0.55;
     will-change: transform;
   }
+  .bg svg { width: 100%; height: 100%; }
+  .contours path, .contours circle {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .contours .dash { stroke-dasharray: 3 8; }
   .veil {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, var(--bg-0) 0%, rgba(3, 5, 18, 0.55) 26%, rgba(3, 5, 18, 0.55) 74%, var(--bg-0) 100%),
-      radial-gradient(ellipse 70% 60% at 50% 50%, transparent, rgba(3, 5, 18, 0.5));
+      linear-gradient(180deg, var(--bg-0) 0%, rgba(var(--veil), 0.55) 26%, rgba(var(--veil), 0.55) 74%, var(--bg-0) 100%),
+      radial-gradient(ellipse 70% 60% at 50% 50%, transparent, rgba(var(--veil), 0.5));
   }
 
   .head {
@@ -173,7 +189,7 @@
     min-height: 360px;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(165deg, rgba(14, 22, 52, 0.72), rgba(6, 10, 28, 0.82));
+    background: linear-gradient(165deg, var(--card-a), var(--card-b));
   }
   .year {
     font-family: var(--font-display);
@@ -189,8 +205,16 @@
   }
   .m-card ul { display: flex; flex-direction: column; gap: 18px; }
   .m-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.65; }
-  .medal { width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; filter: drop-shadow(0 0 8px rgba(255, 200, 100, 0.35)); }
-  .m-card li a, .m-card li span { color: rgba(220, 230, 245, 0.85); }
+  .medal {
+    display: inline-flex;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+  .medal.gold {
+    color: var(--warm);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--warm) 35%, transparent));
+  }
+  .m-card li a, .m-card li span { color: color-mix(in srgb, var(--ink) 85%, transparent); }
   .m-card li a { transition: color 0.25s; display: inline; }
   .m-card li a:hover { color: var(--ice); }
   .m-card li a svg { display: inline-block; vertical-align: -1px; margin-left: 4px; opacity: 0.6; }
@@ -228,8 +252,15 @@
     width: 100%;
     transform: scaleX(0);
     transform-origin: 0 50%;
-    background: linear-gradient(90deg, var(--blue), var(--teal));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 35%, transparent), var(--blue));
     border-radius: 2px;
+  }
+
+  @media (min-width: 1920px) {
+    .m-card { width: 470px; min-height: 400px; padding: 48px 44px 40px; }
+    .year { font-size: 92px; }
+    .m-card li { font-size: 16.5px; }
+    .track { gap: 36px; }
   }
 
   @media (max-width: 899px) {

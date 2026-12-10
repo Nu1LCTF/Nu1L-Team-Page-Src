@@ -65,7 +65,7 @@
   .tint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, rgba(4, 7, 22, 0.92) 20%, rgba(6, 12, 35, 0.65) 60%, rgba(0, 90, 80, 0.35));
+    background: linear-gradient(100deg, rgba(var(--veil), 0.92) 20%, rgba(var(--veil), 0.65) 60%, color-mix(in srgb, var(--blue) 30%, transparent));
   }
   .biz-aurora {
     width: 420px; height: 420px;

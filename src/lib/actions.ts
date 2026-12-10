@@ -34,6 +34,30 @@ export function reveal(
   };
 }
 
+/** dynamic mask sweep action (use:sweep) — scroll-triggered mask reveal */
+export function sweep(node: HTMLElement, opts: { delay?: number } = {}) {
+  node.classList.add('mk');
+  node.style.setProperty('--mk-delay', `${opts.delay ?? 0}ms`);
+  if (typeof window === 'undefined') return {};
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    node.classList.add('mk-in');
+    return {};
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          node.classList.add('mk-in');
+          io.unobserve(node);
+        }
+      }
+    },
+    { threshold: 0.2 }
+  );
+  io.observe(node);
+  return { destroy: () => io.disconnect() };
+}
+
 /** animated number counter action */
 export function counter(node: HTMLElement, opts: { to: number; duration?: number; suffix?: string }) {
   const { to, duration = 1600, suffix = '' } = opts;

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { site, championCount } from '$lib/data';
-  import { reveal, counter } from '$lib/actions';
+  import { reveal, counter, sweep } from '$lib/actions';
 
   const KEYWORDS = [
     '2015年', 'NULL', '《从0到1：CTFer成长之路》', '《内网渗透体系建设》', '100余人',
@@ -31,7 +31,7 @@
     <div class="left">
       <div class="sticky" use:reveal>
         <span class="kicker">01 / about</span>
-        <h2>{site.titles.introduction.zh}</h2>
+        <h2 use:sweep={{ delay: 100 }}>{site.titles.introduction.zh}</h2>
         <span class="en mono">{site.titles.introduction.en}</span>
 
         <div class="terminal glass">
@@ -139,7 +139,7 @@
   .para {
     font-size: clamp(15.5px, 1.4vw, 17.5px);
     line-height: 2.15;
-    color: rgba(220, 230, 245, 0.82);
+    color: color-mix(in srgb, var(--ink) 82%, transparent);
     text-align: justify;
   }
   .para + .para { margin-top: 30px; }

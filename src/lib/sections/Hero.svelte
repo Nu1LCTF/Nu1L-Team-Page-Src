@@ -2,42 +2,44 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import Starfield from '$lib/components/Starfield.svelte';
+  import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
+  import Icon from '$lib/components/Icon.svelte';
   import { site } from '$lib/data';
   import { scrollToTarget } from '$lib/scroll';
 
   let { onJoin }: { onJoin: () => void } = $props();
 
   let hero: HTMLElement;
-  let videoLayer: HTMLElement;
-  let starsLayer: HTMLElement;
-  let earthL: HTMLImageElement;
-  let earthR: HTMLImageElement;
+  let nebulaLayer: HTMLElement;
+  let globeL: HTMLElement;
+  let globeR: HTMLElement;
   let content: HTMLElement;
   let cue: HTMLElement;
-  let video: HTMLVideoElement;
 
   onMount(() => {
     gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
 
-    if (reduced) video?.pause();
-    else video?.play().catch(() => {});
-
     // entrance
     if (!reduced) {
       gsap.fromTo(
-        content.querySelectorAll('[data-entrance]'),
+        content.querySelectorAll('[data-entrance]:not(img)'),
         { y: 44, opacity: 0, filter: 'blur(10px)' },
         { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.3, stagger: 0.12, ease: 'power3.out', delay: 0.15 }
+      );
+      // logo: no inline filter (light theme uses CSS invert)
+      gsap.fromTo(
+        content.querySelectorAll('img[data-entrance]'),
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 0.95, duration: 1.2, ease: 'power3.out', delay: 0.1 }
       );
       gsap.fromTo(cue, { opacity: 0 }, { opacity: 1, duration: 1, delay: 1.4 });
     }
 
     if (reduced) return;
 
-    // scroll parallax — each layer moves at its own speed
+    // scroll parallax — each procedural layer moves at its own speed
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: hero,
@@ -46,27 +48,23 @@
         scrub: 0.6
       }
     });
-    tl.to(videoLayer, { yPercent: 14, scale: 1.16, ease: 'none' }, 0)
-      .to(starsLayer, { yPercent: 26, ease: 'none' }, 0)
-      .to(earthL, { yPercent: -20, xPercent: -6, rotate: -5, ease: 'none' }, 0)
-      .to(earthR, { yPercent: -34, xPercent: 7, rotate: 5, ease: 'none' }, 0)
+    tl.to(nebulaLayer, { yPercent: 14, scale: 1.16, ease: 'none' }, 0)
+      .to(globeL, { yPercent: -20, xPercent: -6, rotate: -5, ease: 'none' }, 0)
+      .to(globeR, { yPercent: -34, xPercent: 7, rotate: 5, ease: 'none' }, 0)
       .to(content, { yPercent: -62, opacity: 0, ease: 'none' }, 0)
       .to(cue, { opacity: 0, ease: 'none' }, 0);
 
     // mouse parallax
     if (fine) {
-      const q = (el: Element, prop: string, mult: number) =>
-        gsap.quickTo(el, prop, { duration: 0.9, ease: 'power3.out' });
-      const vx = q(videoLayer, 'x', 1), vy = q(videoLayer, 'y', 1);
-      const sx = q(starsLayer, 'x', 1), sy = q(starsLayer, 'y', 1);
-      const lx = q(earthL, 'x', 1), ly = q(earthL, 'y', 1);
-      const rx = q(earthR, 'x', 1), ry = q(earthR, 'y', 1);
-      const cx = q(content, 'x', 1), cy = q(content, 'y', 1);
+      const q = (el: Element, prop: string) => gsap.quickTo(el, prop, { duration: 0.9, ease: 'power3.out' });
+      const vx = q(nebulaLayer, 'x'), vy = q(nebulaLayer, 'y');
+      const lx = q(globeL, 'x'), ly = q(globeL, 'y');
+      const rx = q(globeR, 'x'), ry = q(globeR, 'y');
+      const cx = q(content, 'x'), cy = q(content, 'y');
       const onMove = (e: MouseEvent) => {
         const nx = (e.clientX / window.innerWidth - 0.5) * 2;
         const ny = (e.clientY / window.innerHeight - 0.5) * 2;
         vx(nx * -10); vy(ny * -8);
-        sx(nx * -20); sy(ny * -14);
         lx(nx * 26); ly(ny * 18);
         rx(nx * 34); ry(ny * 24);
         cx(nx * -8); cy(ny * -6);
@@ -78,41 +76,30 @@
 </script>
 
 <section class="hero" bind:this={hero} id="top">
-  <!-- layer 0: video -->
-  <div class="layer video-layer" bind:this={videoLayer}>
-    <video
-      bind:this={video}
-      src="/images/bg.mp4"
-      poster="/images/bg/banner.png"
-      muted
-      autoplay
-      loop
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-    ></video>
-    <div class="video-tint"></div>
+  <!-- layer 0: procedural nebula + starfield (pure frontend, no video) -->
+  <div class="layer nebula-layer" bind:this={nebulaLayer}>
+    <SpaceCanvas variant="nebula" />
   </div>
 
-  <!-- layer 1: aurora -->
+  <!-- layer 1: aurora (single-hue alpha blobs) -->
   <div class="aurora a1"></div>
   <div class="aurora a2"></div>
   <div class="aurora a3"></div>
 
-  <!-- layer 2: stars -->
-  <div class="layer stars-layer" bind:this={starsLayer}>
-    <Starfield density={170} />
+  <!-- layer 2: wireframe globes (line art) -->
+  <div class="globe globe-l" bind:this={globeL}>
+    <SpaceCanvas variant="globe" hue="--ice" spin={1} />
+  </div>
+  <div class="globe globe-r" bind:this={globeR}>
+    <SpaceCanvas variant="globe" hue="--violet" spin={-1} />
   </div>
 
-  <!-- layer 3: earths -->
-  <img class="earth earth-l" bind:this={earthL} src="/images/bg/left_earth_1.png" alt="" aria-hidden="true" />
-  <img class="earth earth-r" bind:this={earthR} src="/images/bg/right_earth_2.png" alt="" aria-hidden="true" />
-
-  <!-- layer 4: grid -->
+  <!-- layer 3: grid -->
   <div class="grid-overlay" aria-hidden="true"></div>
 
-  <!-- layer 5: content -->
+  <!-- layer 4: content -->
   <div class="content container" bind:this={content}>
+    <img class="hero-logo" data-entrance src="/images/logo.png" alt="Nu1L Team" width="240" height="80" />
     <p class="kicker hero-kicker" data-entrance>{site.hero.kicker}</p>
     <h1 data-entrance>
       <span class="title gradient-text">{site.hero.title}</span>
@@ -124,11 +111,11 @@
     <div class="cta" data-entrance>
       <button class="btn btn-primary" onclick={() => scrollToTarget('#intro')}>
         探索战队
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14m-7-7l7 7 7-7"/></svg>
+        <Icon name="arrow-down" size={15} strokeWidth={2} />
       </button>
       <button class="btn btn-ghost" onclick={onJoin}>
         加入我们
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <Icon name="plus" size={15} strokeWidth={2} />
       </button>
     </div>
   </div>
@@ -153,47 +140,28 @@
   }
   .layer { position: absolute; inset: -6% -4%; will-change: transform; }
 
-  .video-layer video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.5;
-  }
-  .video-tint {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 90% 65% at 50% 42%, transparent 30%, rgba(3, 5, 18, 0.82) 100%),
-      linear-gradient(180deg, rgba(3, 5, 18, 0.55) 0%, transparent 30%, rgba(3, 5, 18, 0.4) 70%, var(--bg-0) 100%);
-  }
-
-  .a1 { width: 560px; height: 560px; left: -140px; top: 8%; background: radial-gradient(circle, rgba(46, 123, 255, 0.4), transparent 70%); animation: drift1 22s ease-in-out infinite alternate; }
-  .a2 { width: 620px; height: 620px; right: -160px; top: -10%; background: radial-gradient(circle, rgba(191, 133, 255, 0.3), transparent 70%); animation: drift2 26s ease-in-out infinite alternate; }
-  .a3 { width: 520px; height: 520px; left: 34%; bottom: -22%; background: radial-gradient(circle, rgba(0, 218, 171, 0.22), transparent 70%); animation: drift1 30s ease-in-out infinite alternate-reverse; }
+  .a1 { width: 560px; height: 560px; left: -140px; top: 8%; background: radial-gradient(circle, color-mix(in srgb, var(--blue) 40%, transparent), transparent 70%); animation: drift1 22s ease-in-out infinite alternate; }
+  .a2 { width: 620px; height: 620px; right: -160px; top: -10%; background: radial-gradient(circle, color-mix(in srgb, var(--violet) 30%, transparent), transparent 70%); animation: drift2 26s ease-in-out infinite alternate; }
+  .a3 { width: 520px; height: 520px; left: 34%; bottom: -22%; background: radial-gradient(circle, color-mix(in srgb, var(--teal) 22%, transparent), transparent 70%); animation: drift1 30s ease-in-out infinite alternate-reverse; }
   @keyframes drift1 { to { transform: translate(70px, 46px) scale(1.12); } }
   @keyframes drift2 { to { transform: translate(-60px, 60px) scale(1.08); } }
 
-  .stars-layer { inset: -10% -6%; }
-
-  .earth {
+  .globe {
     position: absolute;
     pointer-events: none;
-    mix-blend-mode: screen;
-    opacity: 0.55;
     will-change: transform;
-    filter: saturate(1.15);
-    mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, black 32%, transparent 74%);
-    -webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, black 32%, transparent 74%);
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, black 40%, transparent 76%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, black 40%, transparent 76%);
   }
-  .earth-l { width: min(480px, 44vw); left: -6%; bottom: -8%; }
-  .earth-r { width: min(500px, 46vw); right: -7%; top: -6%; }
+  .globe-l { width: min(480px, 44vw); aspect-ratio: 1; left: -6%; bottom: -10%; opacity: 0.8; }
+  .globe-r { width: min(560px, 46vw); aspect-ratio: 1; right: -7%; top: -8%; opacity: 0.7; }
 
   .grid-overlay {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(120, 160, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(120, 160, 255, 0.05) 1px, transparent 1px);
+      linear-gradient(color-mix(in srgb, var(--ice) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ice) 5%, transparent) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 20%, transparent 75%);
@@ -207,6 +175,14 @@
     padding-top: 40px;
     will-change: transform, opacity;
   }
+  .hero-logo {
+    height: clamp(44px, 4vw, 72px);
+    width: auto;
+    margin: 0 auto 22px;
+    opacity: 0.95;
+    filter: drop-shadow(0 0 22px color-mix(in srgb, var(--ice) 35%, transparent));
+  }
+  :global([data-theme='light']) .hero-logo { filter: invert(0.92); }
   .hero-kicker { margin-bottom: 26px; }
   h1 {
     display: flex;
@@ -216,21 +192,22 @@
     line-height: 0.95;
   }
   .title {
-    font-size: clamp(88px, 15vw, 190px);
+    font-size: clamp(84px, 11vw, 230px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    filter: drop-shadow(0 0 44px rgba(46, 123, 255, 0.4));
+    filter: drop-shadow(0 0 44px color-mix(in srgb, var(--ice) 40%, transparent));
   }
+  :global([data-theme='light']) .title { filter: none; }
   .subtitle {
-    font-size: clamp(26px, 4.4vw, 56px);
+    font-size: clamp(26px, 4.4vw, 72px);
     font-weight: 500;
     letter-spacing: 0.42em;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(148, 180, 255, 0.55);
+    -webkit-text-stroke: 1px var(--stroke-soft);
   }
   .tagline {
     margin-top: 30px;
-    font-size: clamp(17px, 2.2vw, 23px);
+    font-size: clamp(17px, 2.2vw, 26px);
     letter-spacing: 0.3em;
     color: var(--ink);
     font-weight: 300;
@@ -244,7 +221,7 @@
   .motto {
     margin-top: 22px;
     font-size: 13.5px;
-    color: rgba(0, 218, 171, 0.75);
+    color: color-mix(in srgb, var(--teal) 75%, transparent);
     letter-spacing: 0.06em;
   }
   .cta { margin-top: 42px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -265,7 +242,7 @@
   .scroll-cue .line {
     width: 1px;
     height: 52px;
-    background: rgba(148, 180, 255, 0.18);
+    background: var(--line);
     position: relative;
     overflow: hidden;
   }
@@ -292,7 +269,7 @@
   }
 
   @media (max-width: 768px) {
-    .earth { opacity: 0.35; }
+    .globe { opacity: 0.45; }
     .tagline { letter-spacing: 0.18em; }
     .cta { gap: 12px; }
   }

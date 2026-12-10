@@ -2,15 +2,26 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { achievementYears, futureEntry, site } from '$lib/data';
+  import { achievementYears, futureEntry, site, championCount, totalRecords } from '$lib/data';
   import { reveal } from '$lib/actions';
   import SectionHead from '$lib/components/SectionHead.svelte';
+  import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
+  import YearChart from '$lib/components/YearChart.svelte';
+  import RingGauge from '$lib/components/RingGauge.svelte';
+  import Icon from '$lib/components/Icon.svelte';
 
   let section: HTMLElement;
-  let earthL: HTMLImageElement;
-  let earthR: HTMLImageElement;
+  let earthL: HTMLElement;
+  let earthR: HTMLElement;
 
   const years = [futureEntry, ...achievementYears.slice(0, 3)];
+  const chartData = [...achievementYears]
+    .reverse()
+    .map((y) => ({
+      year: y.time,
+      total: y.records.length,
+      champions: y.records.filter((r) => r.isChampion).length
+    }));
 
   onMount(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -29,8 +40,12 @@
 </script>
 
 <section class="records" bind:this={section} id="records">
-  <img class="earth earth-l" bind:this={earthL} src="/images/bg/left_earth_1.png" alt="" aria-hidden="true" loading="lazy" />
-  <img class="earth earth-r" bind:this={earthR} src="/images/bg/right_earth_2.png" alt="" aria-hidden="true" loading="lazy" />
+  <div class="globe-wrap gw-l" bind:this={earthL}>
+    <SpaceCanvas variant="globe" hue="--blue" spin={1} />
+  </div>
+  <div class="globe-wrap gw-r" bind:this={earthR}>
+    <SpaceCanvas variant="globe" hue="--violet" spin={-1} />
+  </div>
 
   <div class="container">
     <SectionHead zh={site.titles.excellentRecord.zh} en={site.titles.excellentRecord.en}>
@@ -41,6 +56,11 @@
         </a>
       {/snippet}
     </SectionHead>
+
+    <div class="viz">
+      <YearChart data={chartData} />
+      <RingGauge value={championCount} total={totalRecords} label="冠军占比" hue="--warm" />
+    </div>
 
     <div class="timeline">
       <div class="axis" aria-hidden="true"><i class="flow"></i></div>
@@ -58,7 +78,7 @@
                   {#if r.score}
                     <span class="score" class:champion={r.isChampion}>
                       {#if r.isChampion}
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v4a5 5 0 01-5 5h-.4A6 6 0 0113 17.9V20h4v2H7v-2h4v-2.1A6 6 0 017.4 14H7a5 5 0 01-5-5V5h3V3zm0 4H4v2a3 3 0 003 3V7zm14 0v5a3 3 0 003-3V7h-3z"/></svg>
+                        <span class="t-ic"><Icon name="trophy" size={12} strokeWidth={2} /></span>
                       {/if}
                       {r.score}
                     </span>
@@ -75,18 +95,36 @@
 
 <style>
   .records { position: relative; padding: 110px 0 30px; overflow: hidden; }
-  .earth {
+  .globe-wrap {
     position: absolute;
     width: min(430px, 38vw);
-    opacity: 0.4;
-    mix-blend-mode: screen;
+    aspect-ratio: 1;
+    opacity: 0.55;
     pointer-events: none;
     will-change: transform;
     mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, black 32%, transparent 74%);
     -webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, black 32%, transparent 74%);
   }
-  .earth-l { left: -8%; bottom: 4%; }
-  .earth-r { right: -8%; top: 10%; }
+  .gw-l { left: -8%; bottom: 4%; }
+  .gw-r { right: -8%; top: 10%; }
+
+  .viz {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+  .viz > :global(figure) { margin-bottom: 0; }
+  .t-ic { display: inline-flex; }
+  @media (max-width: 860px) {
+    .viz { grid-template-columns: 1fr; justify-items: center; }
+  }
+  @media (min-width: 1920px) {
+    .timeline { max-width: 1160px; }
+    .block { padding: 32px 38px; }
+    .block li { font-size: 16.5px; }
+  }
 
   .timeline { position: relative; max-width: 980px; margin: 0 auto; padding: 20px 0 10px; }
   .axis {
@@ -96,7 +134,7 @@
     bottom: 0;
     width: 2px;
     translate: -50% 0;
-    background: linear-gradient(180deg, transparent, rgba(46, 123, 255, 0.5) 8%, rgba(191, 133, 255, 0.45) 88%, transparent);
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ice) 50%, transparent) 8%, color-mix(in srgb, var(--ice) 38%, transparent) 88%, transparent);
     overflow: hidden;
   }
   .flow {
@@ -149,20 +187,22 @@
     font-size: 30px;
     font-weight: 600;
     letter-spacing: 0.06em;
-    background: linear-gradient(100deg, #9cc4ff, var(--violet));
+    --gt: var(--ice);
+    color: var(--gt);
+    background: linear-gradient(180deg, var(--gt) 20%, color-mix(in srgb, var(--gt) 35%, transparent));
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
     margin-bottom: 16px;
   }
-  .future .year { background: linear-gradient(100deg, var(--violet), var(--warm)); -webkit-background-clip: text; background-clip: text; }
+  .future .year { --gt: var(--violet); }
   .block ul { display: flex; flex-direction: column; gap: 11px; }
   .block li {
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 15px;
-    color: rgba(220, 230, 245, 0.85);
+    color: color-mix(in srgb, var(--ink) 85%, transparent);
   }
   .arr { color: var(--violet); flex-shrink: 0; opacity: 0.8; }
   .comp { line-height: 1.5; }

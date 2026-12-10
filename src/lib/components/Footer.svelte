@@ -24,6 +24,7 @@
     text-align: center;
   }
   .fd-logo { width: 110px; height: auto; opacity: 0.9; margin-bottom: 8px; }
+  :global([data-theme='light']) .fd-logo { filter: invert(0.92); }
   .copy { color: var(--muted); font-size: 14px; }
   .icp { color: var(--faint); font-size: 13px; transition: color 0.25s; }
   .icp:hover { color: var(--ice); }

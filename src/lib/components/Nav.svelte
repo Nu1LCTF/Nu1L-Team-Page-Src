@@ -1,12 +1,32 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { site } from '$lib/data';
   import { scrollToTarget } from '$lib/scroll';
+  import Icon from '$lib/components/Icon.svelte';
 
   let scrolled = $state(false);
   let progress = $state(0);
   let menuOpen = $state(false);
   let dropdownOpen = $state(false);
+  let theme = $state<'dark' | 'light'>('dark');
+
+  onMount(() => {
+    theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  });
+
+  function toggleTheme() {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('nu1l-theme', theme);
+    } catch {
+      /* private mode */
+    }
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#030512');
+  }
 
   $effect(() => {
     // close mobile menu on navigation
@@ -104,6 +124,14 @@
     </ul>
 
     <button
+      class="theme-toggle"
+      onclick={toggleTheme}
+      aria-label={theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
+    >
+      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+    </button>
+
+    <button
       class="burger"
       class:open={menuOpen}
       onclick={() => (menuOpen = !menuOpen)}
@@ -154,7 +182,7 @@
     border-bottom: 1px solid transparent;
   }
   header.scrolled {
-    background: rgba(4, 7, 20, 0.72);
+    background: rgba(var(--veil), 0.72);
     backdrop-filter: blur(20px) saturate(1.5);
     -webkit-backdrop-filter: blur(20px) saturate(1.5);
     border-bottom-color: var(--line);
@@ -165,7 +193,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--blue), var(--ice), var(--teal), var(--violet));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--ice) 20%, transparent), var(--ice));
     transform-origin: 0 50%;
     transform: scaleX(0);
   }
@@ -183,6 +211,7 @@
     transition: filter 0.3s;
   }
   .logo:hover img { filter: drop-shadow(0 0 24px rgba(71, 191, 246, 0.5)); }
+  :global([data-theme='light']) .logo img, :global([data-theme='light']) .logo:hover img { filter: invert(0.92); }
 
   .links { display: flex; gap: 6px; align-items: center; }
   .links li { position: relative; }
@@ -211,7 +240,7 @@
     min-width: 170px;
     padding: 8px;
     border-radius: 14px;
-    background: rgba(8, 13, 32, 0.92);
+    background: rgba(var(--veil), 0.92);
     border: 1px solid var(--line);
     backdrop-filter: blur(20px);
     box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
@@ -240,6 +269,23 @@
     background: none;
     border: none;
   }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+    margin-left: 10px;
+    border-radius: 999px;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    transition: color 0.25s, border-color 0.25s, transform 0.25s;
+  }
+  .theme-toggle:hover {
+    color: var(--ice);
+    border-color: var(--line-strong);
+    transform: rotate(18deg);
+  }
   .burger span {
     width: 22px;
     height: 2px;
@@ -255,7 +301,7 @@
     position: fixed;
     inset: 0;
     z-index: 99;
-    background: rgba(3, 5, 18, 0.9);
+    background: rgba(var(--veil), 0.9);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     display: flex;

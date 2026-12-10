@@ -5,6 +5,20 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#030512" />
+    <script>
+      // theme boot (no flash): dark default, persisted choice wins
+      (function () {
+        try {
+          var t = localStorage.getItem('nu1l-theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.dataset.theme = t;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = t === 'light' ? '#f4f6fb' : '#030512';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <meta name="description" content="Nu1L Team — 国内顶尖 CTF 联合战队，成立于 2015 年。《从0到1：CTFer成长之路》、《内网渗透体系建设》作者团队。" />
     <meta property="og:title" content="Nu1L Team" />
     <meta property="og:description" content="国内顶尖 CTF 联合战队 · From NULL to One" />

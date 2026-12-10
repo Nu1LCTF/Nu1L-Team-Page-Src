@@ -58,6 +58,23 @@ esa deploy -e production                              # 读取 esa.toml
 需在仓库 Secrets 配置 `ESA_ACCESS_KEY_ID` / `ESA_ACCESS_KEY_SECRET`
 （建议 RAM 用户，仅授予 ESA 相关权限）。未配置时 CI 只 build 不 deploy。
 
+## 当前线上状态（2026-12-10）
+
+- **nu1l.com / www.nu1l.com：旧版官网**（已回滚，ESA 站点回源 GitHub Pages 旧站）
+- **preview.nu1l.com：新版预览**（ESA 路由 `preview.nu1l.com/*` → Pages 项目 production）
+- 新版验收通过后：给 ESA 站点加回 `nu1l.com/*`、`www.nu1l.com/*` 两条路由即切换主页，
+  无需改 DNS（`esa route add -r "nu1l.com/*" -s nu1l.com`）。
+
+## 设计 v3 要点
+
+- 背景全纯前端：canvas 星云/星野 + 旋转线框地球（`SpaceCanvas.svelte`），里程碑等高线 SVG，无视频文件
+- 高亮色只做**自身透明度**渐变（`color-mix`），禁止色相之间互渐
+- 勾线（stroke-only）图形：`YearChart` 历年战绩折线、`RingGauge` 冠军占比环、`Icon.svelte` 线稿图标集（无 emoji 图标）
+- 响应式覆盖 390 → 2560+（容器 1200/1440/1680/2000 断点，1920+ 字号与网格放大）
+- 深色默认 + 浅色主题（导航右侧切换，localStorage 持久化，白色 logo 在浅色下自动反色）
+- 视差滚动（GSAP 分层 scrub + 鼠标视差）、动态遮罩（`use:sweep` 标题扫光、地球径向遮罩、marquee 边缘遮罩）
+- logo 出现于导航 / hero / 页脚（素材来自 `static/images/`）
+
 ## 数据维护
 
 队员/战绩/里程碑均为 JSON（`src/lib/data/*.json`），改完提交即触发 CI 重新部署。

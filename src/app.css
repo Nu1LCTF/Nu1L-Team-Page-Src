@@ -1,4 +1,6 @@
-/* ============ Nu1L Team — design system ============ */
+/* ============ Nu1L Team — design system v3 ============
+   Rules: highlight colors fade only through their OWN alpha (color-mix),
+   never hue-to-hue. Line-art (stroke) graphics. Dark default + light theme. */
 :root {
   --bg-0: #030512;
   --bg-1: #060a1c;
@@ -17,6 +19,11 @@
   --line-strong: rgba(148, 180, 255, 0.28);
   --glass: rgba(10, 17, 40, 0.55);
   --glass-2: rgba(16, 25, 55, 0.42);
+  --card-a: rgba(20, 30, 65, 0.55);
+  --card-b: rgba(8, 13, 32, 0.65);
+  --tint: rgba(148, 180, 255, 0.07);
+  --stroke-soft: rgba(148, 180, 255, 0.55);
+  --veil: 3, 5, 18;
 
   --font-display: 'Space Grotesk Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-body: 'Inter Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
@@ -26,6 +33,33 @@
   --header-h: 72px;
   --container: 1200px;
   --radius: 18px;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg-0: #f4f6fb;
+  --bg-1: #eceff7;
+  --bg-2: #e2e7f2;
+  --ink: #0c1424;
+  --muted: #46536b;
+  --faint: #7d889d;
+
+  --blue: #1e63e6;
+  --ice: #0787c4;
+  --teal: #00997a;
+  --violet: #8a4fd8;
+  --warm: #c05621;
+
+  --line: rgba(12, 20, 36, 0.12);
+  --line-strong: rgba(12, 20, 36, 0.24);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-2: rgba(255, 255, 255, 0.45);
+  --card-a: rgba(255, 255, 255, 0.78);
+  --card-b: rgba(244, 246, 251, 0.88);
+  --tint: rgba(30, 99, 230, 0.07);
+  --stroke-soft: rgba(12, 20, 36, 0.45);
+  --veil: 244, 246, 251;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -49,14 +83,15 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background 0.5s, color 0.5s;
 }
 
-::selection { background: rgba(46, 123, 255, 0.45); color: #fff; }
+::selection { background: color-mix(in srgb, var(--blue) 45%, transparent); color: #fff; }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg-0); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(46,123,255,.5), rgba(191,133,255,.4));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ice) 55%, transparent), color-mix(in srgb, var(--ice) 22%, transparent));
   border-radius: 8px;
   border: 2px solid var(--bg-0);
 }
@@ -73,14 +108,32 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-inline: auto;
 }
 
+/* fluid scale for large displays */
+@media (min-width: 1600px) { :root { --container: 1440px; } }
+@media (min-width: 1920px) {
+  :root { --container: 1680px; --header-h: 80px; --radius: 22px; }
+  body { font-size: 17px; }
+}
+@media (min-width: 2560px) {
+  :root { --container: 2000px; }
+  body { font-size: 18px; }
+}
+
 /* ---------- typography helpers ---------- */
 .mono { font-family: var(--font-mono); }
+/* single-hue alpha fade (never hue-to-hue) */
 .gradient-text {
-  background: linear-gradient(100deg, #7db4ff 0%, var(--ice) 30%, var(--teal) 62%, var(--violet) 100%);
+  --gt: var(--ice);
+  color: var(--gt);
+  background: linear-gradient(180deg, var(--gt) 12%, color-mix(in srgb, var(--gt) 34%, transparent) 98%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
+.gt-blue { --gt: var(--blue); }
+.gt-teal { --gt: var(--teal); }
+.gt-violet { --gt: var(--violet); }
+.gt-warm { --gt: var(--warm); }
 .kicker {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -100,7 +153,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .card {
   position: relative;
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(20, 30, 65, 0.55), rgba(8, 13, 32, 0.65));
+  background: linear-gradient(160deg, var(--card-a), var(--card-b));
   border: 1px solid var(--line);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -108,7 +161,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .card:hover {
   border-color: var(--line-strong);
-  box-shadow: 0 18px 50px -18px rgba(46, 123, 255, 0.35), 0 0 0 1px rgba(71, 191, 246, 0.08);
+  box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--blue) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--ice) 8%, transparent);
 }
 
 /* ---------- buttons ---------- */
@@ -126,25 +179,26 @@ ul { margin: 0; padding: 0; list-style: none; }
   will-change: transform;
 }
 .btn-primary {
-  background: linear-gradient(100deg, var(--blue), #19b8d8 70%, var(--teal));
+  background: linear-gradient(120deg, var(--blue), color-mix(in srgb, var(--blue) 55%, transparent));
   color: #fff;
-  box-shadow: 0 8px 30px -8px rgba(46, 123, 255, 0.65);
+  box-shadow: 0 8px 30px -8px color-mix(in srgb, var(--blue) 65%, transparent);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 40px -8px rgba(25, 184, 216, 0.7);
+  box-shadow: 0 14px 40px -8px color-mix(in srgb, var(--blue) 70%, transparent);
 }
+[data-theme='light'] .btn-primary { background: var(--blue); }
 .btn-ghost {
-  background: rgba(148, 180, 255, 0.06);
+  background: var(--tint);
   border-color: var(--line-strong);
   color: var(--ink);
   backdrop-filter: blur(10px);
 }
 .btn-ghost:hover {
   transform: translateY(-2px);
-  border-color: rgba(71, 191, 246, 0.55);
-  background: rgba(71, 191, 246, 0.1);
-  box-shadow: 0 10px 30px -12px rgba(71, 191, 246, 0.4);
+  border-color: color-mix(in srgb, var(--ice) 55%, transparent);
+  background: color-mix(in srgb, var(--ice) 10%, transparent);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--ice) 40%, transparent);
 }
 .btn-sm { padding: 9px 20px; font-size: 14px; }
 
@@ -161,6 +215,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 600;
   letter-spacing: 0.04em;
 }
+@media (min-width: 1920px) { .sec-head h2 { font-size: 54px; } }
 .sec-head .en {
   display: block;
   margin-top: 10px;
@@ -181,6 +236,30 @@ ul { margin: 0; padding: 0; list-style: none; }
   will-change: opacity, transform;
 }
 .rv.rv-in { opacity: 1; transform: none; }
+
+/* ---------- dynamic mask sweep (scroll-triggered) ---------- */
+.mk {
+  mask-image: linear-gradient(100deg, #000 42%, transparent 62%);
+  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 62%);
+  mask-size: 260% 100%;
+  -webkit-mask-size: 260% 100%;
+  mask-position: 100% 0;
+  -webkit-mask-position: 100% 0;
+  transition:
+    mask-position 1.25s var(--ease-out) var(--mk-delay, 0ms),
+    -webkit-mask-position 1.25s var(--ease-out) var(--mk-delay, 0ms);
+}
+.mk.mk-in { mask-position: 0% 0; -webkit-mask-position: 0% 0; }
+
+/* ---------- line-art icons ---------- */
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
 
 /* ---------- marquee ---------- */
 .mq { overflow: hidden; position: relative; }
@@ -212,6 +291,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   pointer-events: none;
   will-change: transform;
 }
+[data-theme='light'] .aurora { opacity: 0.22; }
 .grain {
   position: fixed;
   inset: -50%;
@@ -221,6 +301,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain-shift 8s steps(10) infinite;
 }
+[data-theme='light'] .grain { opacity: 0.03; }
 @keyframes grain-shift {
   0%, 100% { transform: translate(0, 0); }
   10% { transform: translate(-5%, -10%); }
@@ -241,7 +322,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 12px;
   letter-spacing: 0.06em;
   border: 1px solid var(--line);
-  background: rgba(46, 123, 255, 0.08);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
   color: var(--ice);
 }
 .divider-glow {
@@ -256,6 +337,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     transition-duration: 0.01ms !important;
   }
   .rv { opacity: 1; transform: none; }
+  .mk { mask-position: 0 0; -webkit-mask-position: 0 0; transition: none; }
   .grain { display: none; }
 }
 
