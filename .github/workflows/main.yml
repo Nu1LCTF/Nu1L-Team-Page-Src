@@ -1,21 +1,37 @@
-name: github pages
+name: Deploy to ESA Pages
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v4
 
-      - name: push
-        uses: manyuanrong/setup-ossutil@v2.0
+      - uses: actions/setup-node@v4
         with:
-          endpoint: ${{ secrets.OSS_REGION }}
-          access-key-id: ${{ secrets.OSS_ACCESS_ID }}
-          access-key-secret: ${{ secrets.OSS_SECRET_KEY }}
+          node-version: 22
+          cache: npm
 
-      - run: ossutil cp  -rf ./public/ oss://${{ secrets.OSS_BUCKET }}/
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (SvelteKit static)
+        run: npm run build
+
+      - name: Deploy to ESA Pages (production)
+        env:
+          ESA_AK: ${{ secrets.ESA_ACCESS_KEY_ID }}
+          ESA_SK: ${{ secrets.ESA_ACCESS_KEY_SECRET }}
+        run: |
+          if [ -z "$ESA_AK" ] || [ -z "$ESA_SK" ]; then
+            echo "::notice title=ESA deploy skipped::Set ESA_ACCESS_KEY_ID and ESA_ACCESS_KEY_SECRET repo secrets (RAM user with ESA access) to enable auto-deploy."
+            exit 0
+          fi
+          npm install -g esa-cli
+          esa login --ak "$ESA_AK" --sk "$ESA_SK"
+          esa deploy -e production -d "ci-${GITHUB_SHA:0:7}"

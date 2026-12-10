@@ -1,0 +1,469 @@
+{
+  "years": [
+    {
+      "time": "2025",
+      "records": [
+        {
+          "competition": "DEFCON CTF",
+          "score": "第四名",
+          "isChampion": true
+        }
+      ]
+    },
+    {
+      "time": "2024",
+      "records": [
+        {
+          "competition": "阿里云CTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "红明谷线上线下",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "矩阵杯战队挑战赛",
+          "score": "季军",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2023",
+      "records": [
+        {
+          "competition": "2022第三届网鼎杯网络安全大赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "中华武数杯全国网络攻防精英赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "SCTF 2023",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "红明谷决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "第七届XCTF总决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "D3CTF 2023",
+          "score": "季军",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2022",
+      "records": [
+        {
+          "competition": "深育杯决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "西湖论剑网络安全技能大赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "强网杯决赛",
+          "score": "第8名",
+          "isChampion": false
+        },
+        {
+          "competition": "*CTF2022",
+          "score": "第四名",
+          "isChampion": false
+        },
+        {
+          "competition": "红明谷线上线下",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "D3CTF2022",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "PWNHUB春季赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "CodeGate2022",
+          "score": "线上赛第2名",
+          "isChampion": false
+        },
+        {
+          "competition": "PWNHUB冬季赛",
+          "score": "亚军",
+          "isChampion": false
+        },
+        {
+          "competition": "第五空间决赛CTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "DiceCTF2022",
+          "score": "第十名",
+          "isChampion": false
+        },
+        {
+          "competition": "TQLCTF",
+          "score": "第4名",
+          "isChampion": false
+        },
+        {
+          "competition": "zer0ptsCTF",
+          "score": "第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "RealWorld CTF",
+          "score": "第6名",
+          "isChampion": false
+        },
+        {
+          "competition": "DSCTF",
+          "score": "亚军",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2021",
+      "records": [
+        {
+          "competition": "DC29 Finals",
+          "score": "全球第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "RCTF2021",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "红明谷决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "纵横杯决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "WMCTF2021",
+          "score": "第2名",
+          "isChampion": false
+        },
+        {
+          "competition": "ASISCTF Finals 2021",
+          "score": "第3名",
+          "isChampion": false
+        },
+        {
+          "competition": "0CTF2021决赛",
+          "score": "第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "虎符决赛",
+          "score": "季军",
+          "isChampion": false
+        },
+        {
+          "competition": "强网杯决赛",
+          "score": "第5名",
+          "isChampion": false
+        },
+        {
+          "competition": "RWCTF2021",
+          "score": "第14名",
+          "isChampion": false
+        },
+        {
+          "competition": "第五空间决赛",
+          "score": "第6名",
+          "isChampion": false
+        },
+        {
+          "competition": "湖湘杯决赛",
+          "score": "第8名",
+          "isChampion": false
+        },
+        {
+          "competition": "SECCON CTF 2021",
+          "score": "第5名",
+          "isChampion": false
+        },
+        {
+          "competition": "hxp CTF 2021",
+          "score": "第6名",
+          "isChampion": false
+        },
+        {
+          "competition": "HITCON CTF 2021",
+          "score": "第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "Dragon CTF 2021",
+          "score": "第13名",
+          "isChampion": false
+        },
+        {
+          "competition": "D3CTF",
+          "score": "亚军",
+          "isChampion": false
+        },
+        {
+          "competition": "Crypto CTF 2021",
+          "score": "全球第10名",
+          "isChampion": false
+        },
+        {
+          "competition": "津门杯",
+          "score": "亚军",
+          "isChampion": false
+        },
+        {
+          "competition": "Cybrics CTF",
+          "score": "第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "XCTF总决赛",
+          "score": "季军",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2020",
+      "records": [
+        {
+          "competition": "全国工业互联网安全技术技能大赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "RoarCTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "Geekpwn云安全线上赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "高校战“疫”网络安全分享赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "西湖论剑大赛网络安全技能赛线上赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "WMCTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "RCTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "钓鱼城CTF",
+          "score": "季军",
+          "isChampion": false
+        },
+        {
+          "competition": "Defcon CTF Quals28",
+          "score": "全球第20名",
+          "isChampion": false
+        },
+        {
+          "competition": "字节跳动决赛",
+          "score": "第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "强网杯决赛",
+          "score": "第5名",
+          "isChampion": false
+        },
+        {
+          "competition": "0CTF 2020 Finals",
+          "score": "第13名",
+          "isChampion": false
+        },
+        {
+          "competition": "Cybrics CTF",
+          "score": "第6名",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2019",
+      "records": [
+        {
+          "competition": "工信部\"护网杯\"2019决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "第五届XCTF联赛总决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "SCTF连续三年",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "Xparty渗透赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "D^3CTF",
+          "score": "季军",
+          "isChampion": false
+        },
+        {
+          "competition": "WCTF大师赛",
+          "score": "全球第6名",
+          "isChampion": false
+        },
+        {
+          "competition": "TokyoWesterns CTF",
+          "score": "第7名",
+          "isChampion": false
+        },
+        {
+          "competition": "RealWorld CTF Finals",
+          "score": "第11名",
+          "isChampion": false
+        },
+        {
+          "competition": "0CTF 2020 Finals",
+          "score": "第13名",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2018",
+      "records": [
+        {
+          "competition": "LCTF连续三年",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "WCTF新人赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "赛博地球杯工控比赛总决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "CTF",
+          "score": "季军",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2017",
+      "records": [
+        {
+          "competition": "HCTF决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "CUIT-PWNHUB比赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "第一届百度信息安全攻防赛比赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "TSCTF决赛",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "NJCTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "BCTF",
+          "score": "冠军",
+          "isChampion": true
+        },
+        {
+          "competition": "HCTF",
+          "score": "季军",
+          "isChampion": true
+        },
+        {
+          "competition": "XCTF总决赛",
+          "score": "季军",
+          "isChampion": false
+        }
+      ]
+    },
+    {
+      "time": "2016",
+      "records": [
+        {
+          "competition": "429网络安全周安恒杯网络大赛",
+          "score": "季军",
+          "isChampion": false
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "label": "全部",
+      "key": "all"
+    },
+    {
+      "label": "冠军",
+      "key": "champion"
+    }
+  ]
+}

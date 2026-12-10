@@ -1,0 +1,36 @@
+{
+  "$s": {
+    "introduction": {
+      "zh": "战队介绍",
+      "en": "Team Introduction"
+    },
+    "milestone": {
+      "zh": "里程碑",
+      "en": "Milestone"
+    },
+    "excellentRecord": {
+      "zh": "优异战绩",
+      "en": "EXCELLENT RECORD"
+    },
+    "member": {
+      "zh": "战队队员",
+      "en": "TEAM MEMBERS"
+    },
+    "historyGame": {
+      "zh": "历史支撑赛事",
+      "en": "SUPPORT THE GAME"
+    }
+  },
+  "Mv": {
+    "text": "Copyright © 2015-2025 Nu1L Team. All Rights Reserved.  "
+  },
+  "Pi": {
+    "title": "商务合作",
+    "desc": "如有培训、比赛需求（代打勿扰），请发送邮件至 contact@nu1l.com",
+    "targetEmail": "contact@nu1l.com"
+  },
+  "m$": [
+    "Nu1L Team是国内顶尖CTF联合战队，成立于2015年，队名源于英文单词“NULL”，《从0到1：CTFer成长之路》、《内网渗透体系建设》作者团队，目前成员100余人，队员分布于清华大学、北京大学、上海科技大学、中科院信工所、山东大学、中国矿业大学、成都信息工程大学、山东科技大学、南京邮电大学、西北大学、乔治亚理工学院等国内外各大高校，也分布于阿里、腾讯、华为、京东、安恒、长亭、启明星辰、蚂蚁金服等国内安全大厂。",
+    "Nu1L Team的成员都对信息安全以及CTF比赛有着浓厚的兴趣，拿获了2018年首届网鼎杯亚军、2019年护网杯冠军、2020年全国工业互联网安全技术技能大赛冠军、2022年第三届网鼎杯网络安全大赛冠军等众多国家级赛事冠亚军，于2021年闯入DEFCON CTF决赛并获得全球第七名，除了收获国内外各类CTF比赛优异成绩之外，Nu1L Team还是N1CTF以及空指针挑战赛发起者，同时也是成都“巅峰极客”决赛“广诚市”三年场景设计者。成员中既有参加Pwn2own、Geekpwn、天府杯的安全研究员，也有HITCON、KCON、Blackhat、天府杯等国内外安全会议演讲者。"
+  ]
+}
