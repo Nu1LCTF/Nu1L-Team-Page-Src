@@ -32,15 +32,15 @@
     text-align: center;
     padding: 100px 24px 60px;
   }
-  .e1 { width: 500px; height: 500px; left: -140px; top: 10%; background: radial-gradient(circle, rgba(46, 123, 255, 0.25), transparent 65%); }
-  .e2 { width: 500px; height: 500px; right: -140px; bottom: 5%; background: radial-gradient(circle, rgba(191, 133, 255, 0.2), transparent 65%); }
+  .e1 { width: 500px; height: 500px; left: -140px; top: 10%; background: radial-gradient(circle, color-mix(in srgb, var(--blue) 25%, transparent), transparent 65%); }
+  .e2 { width: 500px; height: 500px; right: -140px; bottom: 5%; background: radial-gradient(circle, color-mix(in srgb, var(--violet) 20%, transparent), transparent 65%); }
   .inner { position: relative; z-index: 2; }
-  .seg { color: var(--violet); font-size: 13px; letter-spacing: 0.14em; margin-bottom: 18px; }
+  .seg { color: var(--danger); font-size: 13px; letter-spacing: 0.14em; margin-bottom: 18px; }
   h1 {
     font-size: clamp(110px, 20vw, 220px);
     font-weight: 700;
     line-height: 1;
-    filter: drop-shadow(0 0 50px rgba(46, 123, 255, 0.4));
+    filter: drop-shadow(0 0 50px color-mix(in srgb, var(--blue) 40%, transparent));
   }
   .ptr { color: var(--faint); font-size: 13px; letter-spacing: 0.1em; margin: 20px 0 10px; }
   .msg { color: var(--muted); margin-bottom: 36px; }

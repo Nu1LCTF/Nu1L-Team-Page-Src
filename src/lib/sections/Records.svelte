@@ -2,12 +2,10 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { achievementYears, futureEntry, site, championCount, totalRecords } from '$lib/data';
+  import { achievementYears, futureEntry, site } from '$lib/data';
   import { reveal } from '$lib/actions';
   import SectionHead from '$lib/components/SectionHead.svelte';
   import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
-  import YearChart from '$lib/components/YearChart.svelte';
-  import RingGauge from '$lib/components/RingGauge.svelte';
   import Icon from '$lib/components/Icon.svelte';
 
   let section: HTMLElement;
@@ -15,13 +13,6 @@
   let earthR: HTMLElement;
 
   const years = [futureEntry, ...achievementYears.slice(0, 3)];
-  const chartData = [...achievementYears]
-    .reverse()
-    .map((y) => ({
-      year: y.time,
-      total: y.records.length,
-      champions: y.records.filter((r) => r.isChampion).length
-    }));
 
   onMount(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -56,11 +47,6 @@
         </a>
       {/snippet}
     </SectionHead>
-
-    <div class="viz">
-      <YearChart data={chartData} />
-      <RingGauge value={championCount} total={totalRecords} label="冠军占比" hue="--warm" />
-    </div>
 
     <div class="timeline">
       <div class="axis" aria-hidden="true"><i class="flow"></i></div>
@@ -108,18 +94,7 @@
   .gw-l { left: -8%; bottom: 4%; }
   .gw-r { right: -8%; top: 10%; }
 
-  .viz {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 30px;
-    align-items: center;
-    margin-bottom: 50px;
-  }
-  .viz > :global(figure) { margin-bottom: 0; }
   .t-ic { display: inline-flex; }
-  @media (max-width: 860px) {
-    .viz { grid-template-columns: 1fr; justify-items: center; }
-  }
   @media (min-width: 1920px) {
     .timeline { max-width: 1160px; }
     .block { padding: 32px 38px; }
@@ -162,7 +137,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: rgba(46, 123, 255, 0.25);
+    background: color-mix(in srgb, var(--blue) 25%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -174,10 +149,10 @@
     height: 8px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 0 12px 2px rgba(71, 191, 246, 0.9);
+    box-shadow: 0 0 12px 2px color-mix(in srgb, var(--ice) 90%, transparent);
   }
-  .future .node { background: rgba(191, 133, 255, 0.25); }
-  .future .node i { box-shadow: 0 0 12px 2px rgba(191, 133, 255, 0.9); }
+  .future .node { background: color-mix(in srgb, var(--violet) 25%, transparent); }
+  .future .node i { box-shadow: 0 0 12px 2px color-mix(in srgb, var(--violet) 90%, transparent); }
 
   .block { padding: 26px 30px; }
   .row:not(.right) .block { text-align: right; }
@@ -212,9 +187,9 @@
     font-weight: 600;
     padding: 2px 12px;
     border-radius: 999px;
-    background: rgba(255, 194, 147, 0.08);
-    border: 1px solid rgba(255, 194, 147, 0.25);
-    text-shadow: 0 0 16px rgba(255, 194, 147, 0.45);
+    background: color-mix(in srgb, var(--warm) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warm) 25%, transparent);
+    text-shadow: 0 0 16px color-mix(in srgb, var(--warm) 45%, transparent);
   }
 
   @media (max-width: 768px) {

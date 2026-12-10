@@ -73,7 +73,7 @@
   <div class="veil" aria-hidden="true"></div>
 
   <div class="head container" use:reveal>
-    <span class="kicker">02 / milestones</span>
+    <span class="kicker">0x02 // milestones</span>
     <h2>{site.titles.milestone.zh}<span class="en mono">{site.titles.milestone.en}</span></h2>
     <p class="hint mono">scroll →</p>
   </div>
@@ -225,13 +225,13 @@
     bottom: 20px;
     font-size: 12px;
     letter-spacing: 0.2em;
-    color: rgba(93, 107, 133, 0.5);
+    color: color-mix(in srgb, var(--faint) 50%, transparent);
   }
 
-  .future { border-style: dashed; border-color: rgba(148, 180, 255, 0.25); }
+  .future { border-style: dashed; border-color: color-mix(in srgb, var(--muted) 25%, transparent); }
   .future-year {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(148, 180, 255, 0.5);
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--muted) 50%, transparent);
     font-size: 64px;
   }
   .tbd { font-size: 20px; color: var(--muted); letter-spacing: 0.1em; }
@@ -243,7 +243,7 @@
     position: relative;
     z-index: 2;
     height: 2px;
-    background: rgba(148, 180, 255, 0.1);
+    background: color-mix(in srgb, var(--muted) 10%, transparent);
     border-radius: 2px;
     margin-top: 14px;
   }

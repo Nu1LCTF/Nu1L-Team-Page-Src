@@ -40,8 +40,8 @@
   }
   .back-top.show { opacity: 1; visibility: visible; transform: none; }
   .back-top:hover {
-    border-color: rgba(71, 191, 246, 0.5);
-    box-shadow: 0 10px 30px -10px rgba(71, 191, 246, 0.5);
+    border-color: color-mix(in srgb, var(--ice) 50%, transparent);
+    box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--ice) 50%, transparent);
     transform: translateY(-3px);
   }
 </style>

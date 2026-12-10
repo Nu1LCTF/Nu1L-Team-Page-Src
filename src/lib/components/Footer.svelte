@@ -32,6 +32,6 @@
     margin-top: 14px;
     font-size: 11px;
     letter-spacing: 0.18em;
-    color: rgba(93, 107, 133, 0.55);
+    color: color-mix(in srgb, var(--faint) 55%, transparent);
   }
 </style>

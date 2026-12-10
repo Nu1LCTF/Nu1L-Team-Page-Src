@@ -106,7 +106,7 @@ export function tagColor(tag: string): string {
     case 'PWN': return 'var(--violet)';
     case 'RE': return 'var(--warm)';
     case 'CRYPTO': return 'var(--teal)';
-    case 'ALL': return '#7db4ff';
+    case 'ALL': return 'var(--cy)';
     default: return 'var(--muted)';
   }
 }

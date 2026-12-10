@@ -94,7 +94,7 @@
     border-radius: 22px;
     background: linear-gradient(165deg, var(--card-a), var(--card-b));
     border: 1px solid var(--line-strong);
-    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(46, 123, 255, 0.25);
+    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px color-mix(in srgb, var(--blue) 25%, transparent);
     animation: pop 0.45s var(--ease-out);
   }
   @keyframes fade { from { opacity: 0; } }
@@ -111,7 +111,7 @@
   .x {
     padding: 8px;
     border-radius: 10px;
-    background: rgba(148, 180, 255, 0.06);
+    background: color-mix(in srgb, var(--muted) 6%, transparent);
     border: 1px solid var(--line);
     color: var(--muted);
     transition: all 0.25s;
@@ -129,7 +129,7 @@
     gap: 12px;
     padding: 13px 16px;
     border-radius: 12px;
-    background: rgba(46, 123, 255, 0.06);
+    background: color-mix(in srgb, var(--blue) 6%, transparent);
     border: 1px solid var(--line);
     animation: slide 0.5s var(--ease-out) backwards;
   }

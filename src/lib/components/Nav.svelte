@@ -25,7 +25,7 @@
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#030512');
+      ?.setAttribute('content', theme === 'light' ? '#f5f7f6' : '#04070a');
   }
 
   $effect(() => {
@@ -207,10 +207,10 @@
     height: 52px;
     width: auto;
     object-fit: contain;
-    filter: drop-shadow(0 0 18px rgba(46, 123, 255, 0.25));
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--blue) 25%, transparent));
     transition: filter 0.3s;
   }
-  .logo:hover img { filter: drop-shadow(0 0 24px rgba(71, 191, 246, 0.5)); }
+  .logo:hover img { filter: drop-shadow(0 0 24px color-mix(in srgb, var(--ice) 50%, transparent)); }
   :global([data-theme='light']) .logo img, :global([data-theme='light']) .logo:hover img { filter: invert(0.92); }
 
   .links { display: flex; gap: 6px; align-items: center; }
@@ -227,7 +227,7 @@
     border: none;
     transition: color 0.25s, background 0.25s;
   }
-  .nav-link:hover, .nav-link.active { color: var(--ink); background: rgba(148, 180, 255, 0.08); }
+  .nav-link:hover, .nav-link.active { color: var(--ink); background: color-mix(in srgb, var(--muted) 8%, transparent); }
   .nav-link.active { color: var(--ice); }
   .nav-link svg { transition: transform 0.3s; }
   li.has-children:hover .nav-link svg { transform: rotate(180deg); }
@@ -259,7 +259,7 @@
     transition: all 0.2s;
     white-space: nowrap;
   }
-  .dropdown a:hover { color: var(--ice); background: rgba(71, 191, 246, 0.08); }
+  .dropdown a:hover { color: var(--ice); background: color-mix(in srgb, var(--ice) 8%, transparent); }
 
   .burger {
     display: none;

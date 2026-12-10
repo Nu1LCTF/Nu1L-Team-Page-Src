@@ -31,7 +31,7 @@
     const readPal = () => {
       const cs = getComputedStyle(document.documentElement);
       for (const k of ['--blue', '--ice', '--teal', '--violet', '--ink']) {
-        pal[k] = rgb(cs.getPropertyValue(k) || '#47bff6');
+        pal[k] = rgb(cs.getPropertyValue(k) || '#66ffc2');
       }
     };
     readPal();
@@ -74,14 +74,14 @@
     };
 
     const rgba = (k: string, a: number) => {
-      const [r, g, b] = pal[k] ?? [71, 191, 246];
+      const [r, g, b] = pal[k] ?? [102, 255, 194];
       return `rgba(${r},${g},${b},${a})`;
     };
 
     const drawNebula = (t: number) => {
       ctx.clearRect(0, 0, W, H);
       const light = document.documentElement.dataset.theme === 'light';
-      const ca = light ? 0.1 : 0.16;
+      const ca = light ? 0.07 : 0.11;
       for (const c of clouds) {
         const x = c.x + Math.sin(t * c.v + c.p) * W * 0.06;
         const y = c.y + Math.cos(t * c.v * 0.8 + c.p) * H * 0.05;

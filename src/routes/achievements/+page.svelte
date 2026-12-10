@@ -30,7 +30,7 @@
   </div>
   <div class="veil"></div>
   <div class="container banner-inner" use:reveal>
-    <span class="kicker">excellent record</span>
+    <span class="kicker">0x03 // excellent record</span>
     <h1>{site.titles.excellentRecord.zh}</h1>
     <p class="en mono">{site.titles.excellentRecord.en}</p>
     <div class="summary">
@@ -122,8 +122,8 @@
   .banner-inner h1 { font-size: clamp(36px, 5vw, 56px); margin: 12px 0 8px; letter-spacing: 0.06em; }
   .en { font-size: 12px; letter-spacing: 0.3em; color: var(--muted); margin-bottom: 24px; }
   .summary { display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip.warm { color: var(--warm); border-color: rgba(255, 194, 147, 0.3); background: rgba(255, 194, 147, 0.07); }
-  .chip.violet { color: var(--violet); border-color: rgba(191, 133, 255, 0.3); background: rgba(191, 133, 255, 0.07); }
+  .chip.warm { color: var(--warm); border-color: color-mix(in srgb, var(--warm) 30%, transparent); background: color-mix(in srgb, var(--warm) 7%, transparent); }
+  .chip.violet { color: var(--violet); border-color: color-mix(in srgb, var(--violet) 30%, transparent); background: color-mix(in srgb, var(--violet) 7%, transparent); }
 
   .body { padding-top: 44px; }
   .tabs { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
@@ -180,20 +180,20 @@
     transition: all 0.25s;
     text-align: left;
   }
-  .year-btn:hover { background: rgba(148, 180, 255, 0.06); color: var(--ink); }
+  .year-btn:hover { background: color-mix(in srgb, var(--muted) 6%, transparent); color: var(--ink); }
   .year-btn .dot {
     width: 14px; height: 14px;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(46, 123, 255, 0.18);
+    background: color-mix(in srgb, var(--blue) 18%, transparent);
     flex-shrink: 0;
     transition: all 0.3s;
   }
   .year-btn .dot i { width: 5px; height: 5px; border-radius: 50%; background: var(--faint); transition: all 0.3s; }
   .year-btn .t { font-size: 15.5px; font-weight: 500; }
   .year-btn .n { margin-left: auto; font-size: 11px; opacity: 0.6; }
-  .year-btn.on { color: var(--ink); background: rgba(46, 123, 255, 0.1); }
-  .year-btn.on .dot { background: rgba(46, 123, 255, 0.4); box-shadow: 0 0 14px rgba(71, 191, 246, 0.6); }
+  .year-btn.on { color: var(--ink); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+  .year-btn.on .dot { background: color-mix(in srgb, var(--blue) 40%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--ice) 60%, transparent); }
   .year-btn.on .dot i { background: #fff; }
   .year-btn.on .t { color: var(--ice); }
   .year-btn.empty { opacity: 0.45; }
@@ -220,7 +220,7 @@
     transition: background 0.25s;
     flex-wrap: wrap;
   }
-  .panel li:hover { background: rgba(148, 180, 255, 0.05); }
+  .panel li:hover { background: color-mix(in srgb, var(--muted) 5%, transparent); }
   @keyframes row-in { from { opacity: 0; transform: translateX(-16px); } }
   .arr { color: var(--violet); flex-shrink: 0; }
   .comp { line-height: 1.5; }
@@ -230,9 +230,9 @@
     font-weight: 600;
     padding: 3px 14px;
     border-radius: 999px;
-    background: rgba(255, 194, 147, 0.08);
-    border: 1px solid rgba(255, 194, 147, 0.28);
-    text-shadow: 0 0 18px rgba(255, 194, 147, 0.5);
+    background: color-mix(in srgb, var(--warm) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warm) 28%, transparent);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--warm) 50%, transparent);
   }
   .none { color: var(--faint); padding: 30px 0; letter-spacing: 0.06em; }
 

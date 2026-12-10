@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#030512" />
+    <meta name="theme-color" content="#04070a" />
     <script>
       // theme boot (no flash): dark default, persisted choice wins
       (function () {
@@ -13,7 +13,7 @@
           if (t !== 'light' && t !== 'dark') t = 'dark';
           document.documentElement.dataset.theme = t;
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.content = t === 'light' ? '#f4f6fb' : '#030512';
+          if (m) m.content = t === 'light' ? '#f5f7f6' : '#04070a';
         } catch (e) {
           document.documentElement.dataset.theme = 'dark';
         }

@@ -31,7 +31,7 @@
   </div>
   <div class="veil"></div>
   <div class="container banner-inner" use:reveal>
-    <span class="kicker">team members</span>
+    <span class="kicker">0x04 // team members</span>
     <h1>{site.titles.member.zh}</h1>
     <p class="en mono">{site.titles.member.en} · {members.length} PLAYERS</p>
     <button class="btn btn-primary btn-sm" onclick={join.open}>
@@ -154,7 +154,7 @@
     max-width: 340px;
     transition: border-color 0.3s;
   }
-  .search:focus-within { border-color: rgba(71, 191, 246, 0.5); color: var(--ice); }
+  .search:focus-within { border-color: color-mix(in srgb, var(--ice) 50%, transparent); color: var(--ice); }
   .search input {
     flex: 1;
     background: none;

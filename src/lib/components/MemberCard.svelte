@@ -83,13 +83,13 @@
     overflow: hidden;
   }
   .inner:hover {
-    border-color: rgba(71, 191, 246, 0.4);
-    box-shadow: 0 24px 60px -22px rgba(46, 123, 255, 0.45);
+    border-color: color-mix(in srgb, var(--ice) 40%, transparent);
+    box-shadow: 0 24px 60px -22px color-mix(in srgb, var(--blue) 45%, transparent);
   }
   .glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(71, 191, 246, 0.12), transparent 65%);
+    background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--ice) 12%, transparent), transparent 65%);
     opacity: 0;
     transition: opacity 0.35s;
     pointer-events: none;
@@ -102,7 +102,7 @@
     height: 128px;
     border-radius: 50%;
     padding: 3px;
-    background: conic-gradient(from 210deg, rgba(46,123,255,.7), rgba(0,218,171,.5), rgba(191,133,255,.6), rgba(46,123,255,.7));
+    background: conic-gradient(from 210deg, color-mix(in srgb, var(--ice) 70%, transparent), color-mix(in srgb, var(--ice) 12%, transparent) 50%, color-mix(in srgb, var(--ice) 70%, transparent));
     transition: transform 0.4s var(--ease-out);
   }
   .inner:hover .avatar-ring { transform: scale(1.05) translateZ(24px); }
@@ -150,7 +150,7 @@
     border: 1px solid transparent;
     transition: all 0.3s;
   }
-  .inner:hover .site { color: var(--teal); border-color: var(--line); background: rgba(0, 218, 171, 0.06); }
+  .inner:hover .site { color: var(--teal); border-color: var(--line); background: color-mix(in srgb, var(--teal) 6%, transparent); }
 
   .compact .inner { height: 300px; padding: 24px 18px 18px; }
   .compact .avatar-ring { width: 108px; height: 108px; }

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { site } from '$lib/data';
   import { reveal } from '$lib/actions';
+  import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
 
   let btn: HTMLAnchorElement;
   function magnet(e: MouseEvent) {
@@ -19,11 +20,11 @@
   <div class="container">
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="panel" use:reveal onmousemove={magnet} onmouseleave={reset}>
-      <img class="bg" src="/images/bg/business-bg.jpg" alt="" aria-hidden="true" loading="lazy" />
+      <div class="bg" aria-hidden="true"><SpaceCanvas variant="nebula" density={0.6} /></div>
       <div class="tint" aria-hidden="true"></div>
       <div class="aurora biz-aurora" aria-hidden="true"></div>
       <div class="text">
-        <span class="kicker">contact / business</span>
+        <span class="kicker">0x06 // contact</span>
         <h2>{site.business.title}</h2>
         <p>{site.business.desc}</p>
       </div>
@@ -52,7 +53,7 @@
     justify-content: space-between;
     gap: 36px;
     flex-wrap: wrap;
-    box-shadow: 0 30px 90px -30px rgba(46, 123, 255, 0.3);
+    box-shadow: 0 30px 90px -30px color-mix(in srgb, var(--blue) 30%, transparent);
   }
   .bg {
     position: absolute;
@@ -70,7 +71,7 @@
   .biz-aurora {
     width: 420px; height: 420px;
     right: -100px; bottom: -200px;
-    background: radial-gradient(circle, rgba(0, 218, 171, 0.3), transparent 65%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--teal) 30%, transparent), transparent 65%);
   }
   .text { position: relative; z-index: 2; max-width: 640px; }
   .text h2 {

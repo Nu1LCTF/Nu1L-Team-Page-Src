@@ -30,7 +30,7 @@
   <div class="container grid">
     <div class="left">
       <div class="sticky" use:reveal>
-        <span class="kicker">01 / about</span>
+        <span class="kicker">0x01 // about</span>
         <h2 use:sweep={{ delay: 100 }}>{site.titles.introduction.zh}</h2>
         <span class="en mono">{site.titles.introduction.en}</span>
 
@@ -81,7 +81,7 @@
   .intro-aurora {
     width: 700px; height: 700px;
     right: -260px; top: -120px;
-    background: radial-gradient(circle, rgba(46, 123, 255, 0.14), transparent 65%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--blue) 14%, transparent), transparent 65%);
   }
   .grid {
     display: grid;
@@ -105,9 +105,9 @@
     gap: 6px;
     padding: 10px 14px;
     border-bottom: 1px solid var(--line);
-    background: rgba(148, 180, 255, 0.04);
+    background: color-mix(in srgb, var(--muted) 4%, transparent);
   }
-  .t-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 180, 255, 0.25); }
+  .t-bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 25%, transparent); }
   .t-bar i:first-child { background: rgba(255, 120, 120, 0.55); }
   .t-bar i:nth-child(2) { background: rgba(255, 200, 100, 0.55); }
   .t-bar i:nth-child(3) { background: rgba(100, 220, 150, 0.55); }
@@ -130,7 +130,7 @@
     color: var(--muted);
     transition: all 0.3s var(--ease-out);
   }
-  .book:hover { color: var(--ink); border-color: rgba(71, 191, 246, 0.4); transform: translateX(4px); }
+  .book:hover { color: var(--ink); border-color: color-mix(in srgb, var(--ice) 40%, transparent); transform: translateX(4px); }
   .book svg:first-child { color: var(--ice); flex-shrink: 0; }
   .book .arrow { margin-left: auto; color: var(--faint); transition: color 0.3s; flex-shrink: 0; }
   .book:hover .arrow { color: var(--teal); }
@@ -146,7 +146,7 @@
   .para :global(.hl) {
     color: var(--ink);
     font-weight: 600;
-    background: linear-gradient(transparent 62%, rgba(46, 123, 255, 0.28) 62%);
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--blue) 28%, transparent) 62%);
     padding: 0 2px;
     border-radius: 2px;
   }

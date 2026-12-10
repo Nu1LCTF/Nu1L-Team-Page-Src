@@ -97,6 +97,10 @@
   <!-- layer 3: grid -->
   <div class="grid-overlay" aria-hidden="true"></div>
 
+  <!-- layer 3.5: CRT scanlines + roaming scan band -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scanband" aria-hidden="true"></div>
+
   <!-- layer 4: content -->
   <div class="content container" bind:this={content}>
     <img class="hero-logo" data-entrance src="/images/logo.png" alt="Nu1L Team" width="240" height="80" />
@@ -167,6 +171,27 @@
     -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 20%, transparent 75%);
     pointer-events: none;
   }
+
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px);
+    opacity: 0.15;
+  }
+  :global([data-theme='light']) .scanlines { opacity: 0.05; }
+  .scanband {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 140px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--acc) 8%, transparent), transparent);
+    animation: scan 9s linear infinite;
+  }
+  @keyframes scan { from { top: -25%; } to { top: 115%; } }
 
   .content {
     position: relative;
