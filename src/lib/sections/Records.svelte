@@ -3,8 +3,7 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { achievementYears, futureEntry, site } from '$lib/data';
-  import { reveal } from '$lib/actions';
-  import SectionHead from '$lib/components/SectionHead.svelte';
+  import { reveal, sweep } from '$lib/actions';
   import SpaceCanvas from '$lib/components/SpaceCanvas.svelte';
   import Icon from '$lib/components/Icon.svelte';
 
@@ -39,14 +38,19 @@
   </div>
 
   <div class="container">
-    <SectionHead zh={site.titles.excellentRecord.zh} en={site.titles.excellentRecord.en}>
-      {#snippet actions()}
-        <a class="btn btn-ghost btn-sm" href="/achievements">
+    <div class="r-head" use:reveal>
+      <div class="side"></div>
+      <div class="mid">
+        <h2 use:sweep={{ delay: 120 }}>{site.titles.excellentRecord.zh}</h2>
+        <span class="en mono">{site.titles.excellentRecord.en}</span>
+      </div>
+      <div class="side act">
+        <a class="btn btn-primary btn-sm" href="/achievements">
           查看全部战绩
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          <Icon name="arrow-right" size={14} strokeWidth={2} />
         </a>
-      {/snippet}
-    </SectionHead>
+      </div>
+    </div>
 
     <div class="timeline">
       <div class="axis" aria-hidden="true"><i class="flow"></i></div>
@@ -54,25 +58,24 @@
       {#each years as y, i}
         <div class="row" class:right={i % 2 === 1} class:future={y.time === '未来'} use:reveal={{ delay: 60 }}>
           <div class="node" aria-hidden="true"><i></i></div>
-          <div class="block card">
-            <span class="year mono">{y.time}</span>
-            <ul>
-              {#each y.records as r}
-                <li>
-                  <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-                  <span class="comp">{r.competition}</span>
-                  {#if r.score}
-                    <span class="score" class:champion={r.isChampion}>
-                      {#if r.isChampion}
-                        <span class="t-ic"><Icon name="trophy" size={12} strokeWidth={2} /></span>
-                      {/if}
-                      {r.score}
-                    </span>
-                  {/if}
-                </li>
-              {/each}
-            </ul>
-          </div>
+          <div class="divider" aria-hidden="true"></div>
+          <span class="year mono">{y.time}</span>
+          <ul>
+            {#each y.records as r}
+              <li>
+                <svg class="tri" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l10 6-10 6z"/></svg>
+                <span class="comp">{r.competition}</span>
+                {#if r.score}
+                  <span class="score" class:champion={r.isChampion}>
+                    {#if r.isChampion}
+                      <span class="t-ic"><Icon name="trophy" size={12} strokeWidth={2} /></span>
+                    {/if}
+                    {r.score}
+                  </span>
+                {/if}
+              </li>
+            {/each}
+          </ul>
         </div>
       {/each}
     </div>
@@ -80,12 +83,12 @@
 </section>
 
 <style>
-  .records { position: relative; padding: 110px 0 30px; overflow: hidden; }
+  .records { position: relative; padding: 110px 0 60px; overflow: hidden; }
   .globe-wrap {
     position: absolute;
     width: min(430px, 38vw);
     aspect-ratio: 1;
-    opacity: 0.55;
+    opacity: 0.4;
     pointer-events: none;
     will-change: transform;
     mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, black 32%, transparent 74%);
@@ -94,14 +97,28 @@
   .gw-l { left: -8%; bottom: 4%; }
   .gw-r { right: -8%; top: 10%; }
 
-  .t-ic { display: inline-flex; }
-  @media (min-width: 1920px) {
-    .timeline { max-width: 1160px; }
-    .block { padding: 32px 38px; }
-    .block li { font-size: 16.5px; }
+  /* header: centered title, action on the right (old-site layout) */
+  .r-head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 64px;
   }
+  .mid { text-align: center; }
+  .mid h2 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: 0.06em; }
+  .mid .en {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 0.34em;
+    color: var(--faint);
+    text-transform: uppercase;
+  }
+  .act { display: flex; justify-content: flex-end; }
+  @media (min-width: 1920px) { .mid h2 { font-size: 54px; } }
 
-  .timeline { position: relative; max-width: 980px; margin: 0 auto; padding: 20px 0 10px; }
+  .timeline { position: relative; max-width: 1080px; margin: 0 auto; padding: 10px 0 10px; }
   .axis {
     position: absolute;
     left: 50%;
@@ -109,7 +126,7 @@
     bottom: 0;
     width: 2px;
     translate: -50% 0;
-    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ice) 50%, transparent) 8%, color-mix(in srgb, var(--ice) 38%, transparent) 88%, transparent);
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--cy) 55%, transparent) 6%, color-mix(in srgb, var(--cy) 40%, transparent) 92%, transparent);
     overflow: hidden;
   }
   .flow {
@@ -124,42 +141,58 @@
   }
   @keyframes axis-flow { to { top: 110%; } }
 
-  .row {
-    position: relative;
-    width: 50%;
-    padding: 26px 52px 26px 0;
-  }
-  .row.right { margin-left: 50%; padding: 26px 0 26px 52px; }
+  .row { position: relative; width: 50%; padding: 30px 52px 34px 0; }
+  .row.right { margin-left: 50%; padding: 30px 0 34px 52px; }
+
+  /* concentric ring node on the axis */
   .node {
     position: absolute;
-    top: 52px;
-    right: -9px;
-    width: 18px;
-    height: 18px;
+    top: 40px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--blue) 25%, transparent);
+    background: color-mix(in srgb, var(--cy) 28%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 2;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--cy) 45%, transparent);
   }
-  .row.right .node { right: auto; left: -9px; }
+  .row.right .node { right: auto; left: -12px; }
   .node i {
-    width: 8px;
-    height: 8px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 12px 2px color-mix(in srgb, var(--ice) 90%, transparent);
+    background: var(--cy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .future .node { background: color-mix(in srgb, var(--violet) 25%, transparent); }
-  .future .node i { box-shadow: 0 0 12px 2px color-mix(in srgb, var(--violet) 90%, transparent); }
+  .node i::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .future .node { background: color-mix(in srgb, var(--ice) 28%, transparent); box-shadow: 0 0 16px color-mix(in srgb, var(--ice) 45%, transparent); }
+  .future .node i { background: var(--ice); }
 
-  .block { padding: 26px 30px; }
-  .row:not(.right) .block { text-align: right; }
-  .row:not(.right) .block li { flex-direction: row-reverse; }
+  /* horizontal single-hue fade divider from the node outward */
+  .divider {
+    position: absolute;
+    top: 51px;
+    left: 0;
+    right: 12px;
+    height: 2px;
+    background: linear-gradient(270deg, color-mix(in srgb, var(--cy) 70%, transparent), color-mix(in srgb, var(--cy) 12%, transparent) 62%, transparent);
+  }
+  .row.right .divider {
+    left: 12px;
+    right: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cy) 70%, transparent), color-mix(in srgb, var(--cy) 12%, transparent) 62%, transparent);
+  }
+  .future .divider { background: linear-gradient(270deg, color-mix(in srgb, var(--ice) 70%, transparent), color-mix(in srgb, var(--ice) 12%, transparent) 62%, transparent); }
+  .future.right .divider { background: linear-gradient(90deg, color-mix(in srgb, var(--ice) 70%, transparent), color-mix(in srgb, var(--ice) 12%, transparent) 62%, transparent); }
+
   .year {
     display: block;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 600;
     letter-spacing: 0.06em;
     --gt: var(--ice);
@@ -168,38 +201,57 @@
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 16px;
+    margin: 0 40px 22px;
+    text-align: right;
   }
-  .future .year { --gt: var(--violet); }
-  .block ul { display: flex; flex-direction: column; gap: 11px; }
-  .block li {
+  .row.right .year { text-align: left; }
+  .future .year {
+    color: transparent;
+    background: none;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.2px color-mix(in srgb, var(--muted) 60%, transparent);
+  }
+
+  .row ul { display: flex; flex-direction: column; gap: 11px; margin: 0 40px; }
+  .row li {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 15px;
-    color: color-mix(in srgb, var(--ink) 85%, transparent);
+    font-size: 15.5px;
+    color: color-mix(in srgb, var(--ink) 88%, transparent);
   }
-  .arr { color: var(--violet); flex-shrink: 0; opacity: 0.8; }
+  .row:not(.right) li { flex-direction: row-reverse; text-align: right; }
+  .tri { color: var(--cy); flex-shrink: 0; opacity: 0.85; }
   .comp { line-height: 1.5; }
   .score { color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
   .score.champion {
     color: var(--warm);
     font-weight: 600;
-    padding: 2px 12px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--warm) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--warm) 25%, transparent);
-    text-shadow: 0 0 16px color-mix(in srgb, var(--warm) 45%, transparent);
+    text-shadow: 0 0 16px color-mix(in srgb, var(--warm) 40%, transparent);
+  }
+  .t-ic { display: inline-flex; }
+
+  @media (min-width: 1920px) {
+    .timeline { max-width: 1160px; }
+    .row { padding: 36px 60px 40px 0; }
+    .row.right { padding: 36px 0 40px 60px; }
+    .year { font-size: 32px; }
+    .row li { font-size: 16.5px; }
   }
 
   @media (max-width: 768px) {
-    .earth { opacity: 0.22; }
-    .axis { left: 9px; translate: 0; }
-    .row, .row.right { width: 100%; margin-left: 0; padding: 18px 0 18px 40px; }
-    .row .node, .row.right .node { left: 0; right: auto; top: 44px; }
-    .row:not(.right) .block { text-align: left; }
-    .row:not(.right) .block li { flex-direction: row; }
-    .block { padding: 22px 22px; }
-    .block li { flex-wrap: wrap; }
+    .records { padding: 80px 0 40px; }
+    .r-head { grid-template-columns: 1fr; justify-items: center; gap: 22px; margin-bottom: 44px; }
+    .side:empty { display: none; }
+    .globe-wrap { opacity: 0.22; }
+    .axis { left: 11px; translate: 0; }
+    .row, .row.right { width: 100%; margin-left: 0; padding: 24px 0 28px 44px; }
+    .row .node, .row.right .node { left: 0; right: auto; top: 32px; }
+    .divider, .row.right .divider { left: 24px; right: 0; top: 43px; background: linear-gradient(90deg, color-mix(in srgb, var(--cy) 70%, transparent), color-mix(in srgb, var(--cy) 12%, transparent) 62%, transparent); }
+    .future .divider, .future.right .divider { background: linear-gradient(90deg, color-mix(in srgb, var(--ice) 70%, transparent), color-mix(in srgb, var(--ice) 12%, transparent) 62%, transparent); }
+    .year, .row.right .year { text-align: left; margin: 0 0 18px; font-size: 24px; }
+    .row ul { margin: 0; }
+    .row:not(.right) li { flex-direction: row; text-align: left; }
+    .row li { flex-wrap: wrap; }
   }
 </style>

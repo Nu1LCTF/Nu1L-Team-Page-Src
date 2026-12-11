@@ -49,7 +49,7 @@
   </div>
 
   <div class="layout">
-    <aside class="rail glass" use:reveal>
+    <aside class="rail" use:reveal>
       <div class="rail-line" aria-hidden="true"></div>
       {#each years as y}
         <button
@@ -66,7 +66,7 @@
       {/each}
     </aside>
 
-    <div class="panel card" use:reveal={{ delay: 100 }}>
+    <div class="panel" use:reveal={{ delay: 100 }}>
       {#key active.time + tab}
         <div class="panel-inner">
           <div class="big-year gradient-text mono">{active.time}</div>
@@ -228,10 +228,6 @@
   .score.champion {
     color: var(--warm);
     font-weight: 600;
-    padding: 3px 14px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--warm) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--warm) 28%, transparent);
     text-shadow: 0 0 18px color-mix(in srgb, var(--warm) 50%, transparent);
   }
   .none { color: var(--faint); padding: 30px 0; letter-spacing: 0.06em; }

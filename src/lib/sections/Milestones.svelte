@@ -3,277 +3,234 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { milestones, site } from '$lib/data';
-  import { reveal } from '$lib/actions';
+  import { reveal, sweep } from '$lib/actions';
   import Icon from '$lib/components/Icon.svelte';
 
   let section: HTMLElement;
-  let track: HTMLElement;
-  let viewport: HTMLElement;
-  let bar: HTMLElement;
-  let bg: HTMLElement;
+  let stage: HTMLElement;
+  let photo: HTMLElement;
+  let ridge: SVGPathElement;
 
-  const cards = [
-    ...milestones.map((m) => ({ kind: 'year' as const, ...m })),
-    { kind: 'future' as const, year: '未来', records: [], width: '380px' }
+  /* ascending ridge anchors (viewBox 1440x640): x, ridge-y, dot-y */
+  const stops = [
+    { x: 100, ry: 560, dy: 440 },
+    { x: 390, ry: 470, dy: 350 },
+    { x: 680, ry: 370, dy: 250 },
+    { x: 970, ry: 260, dy: 150 },
+    { x: 1260, ry: 130, dy: 60 }
+  ];
+  const RIDGE =
+    'M0 600 L60 585 L100 560 L150 570 L220 520 L300 530 L390 470 L450 485 L540 420 L610 430 L680 370 L740 385 L830 320 L900 330 L970 260 L1030 275 L1120 200 L1190 210 L1260 130 L1320 140 L1400 60 L1440 50';
+
+  const items = [
+    ...milestones.map((m, i) => ({ ...m, ...stops[i], future: false })),
+    { year: '未来', records: [] as typeof milestones[number]['records'], ...stops[4], future: true }
   ];
 
   onMount(() => {
     gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
 
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 900px)', () => {
-      const amount = () => Math.max(0, track.scrollWidth - viewport.clientWidth + 48);
-      const tween = gsap.to(track, {
-        x: () => -amount(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => '+=' + amount(),
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            bar.style.transform = `scaleX(${self.progress})`;
-          }
-        }
+    if (!reduced) {
+      const len = ridge.getTotalLength();
+      gsap.set(ridge, { strokeDasharray: len, strokeDashoffset: len });
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: stage, start: 'top 82%', end: 'center 42%', scrub: 0.8 }
       });
-      // background drifts slower than the track (depth)
-      gsap.to(bg, {
-        xPercent: -8,
+      tl.to(ridge, { strokeDashoffset: 0, ease: 'none' }, 0)
+        .from(stage.querySelectorAll('.stem'), { scaleY: 0, stagger: 0.1, ease: 'none' }, 0.15)
+        .from(stage.querySelectorAll('.dot'), { scale: 0, stagger: 0.1, ease: 'back.out(2)' }, 0.25);
+    }
+
+    // mountain photo drifts slower than the ridge (depth)
+    if (!reduced) {
+      gsap.to(photo, {
+        yPercent: 10,
         ease: 'none',
-        scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + amount(), scrub: 1.4 }
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.4 }
       });
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    });
+    }
   });
 </script>
 
 <section class="milestones" bind:this={section} id="milestones">
-  <div class="bg" bind:this={bg} aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <g class="contours">
-        <path d="M-40 620 C 240 560, 420 700, 720 640 S 1200 560, 1480 660" />
-        <path d="M-40 700 C 260 640, 460 780, 760 720 S 1240 640, 1480 740" />
-        <path d="M-40 780 C 280 720, 500 860, 800 800 S 1280 720, 1480 820" />
-        <path d="M-40 180 C 240 120, 420 260, 720 200 S 1200 120, 1480 220" />
-        <path d="M-40 260 C 260 200, 460 340, 760 280 S 1240 200, 1480 300" />
-        <circle cx="1180" cy="240" r="150" />
-        <circle cx="1180" cy="240" r="100" class="dash" />
-        <circle cx="220" cy="680" r="120" class="dash" />
-      </g>
-    </svg>
-  </div>
-  <div class="veil" aria-hidden="true"></div>
-
   <div class="head container" use:reveal>
     <span class="kicker">0x02 // milestones</span>
-    <h2>{site.titles.milestone.zh}<span class="en mono">{site.titles.milestone.en}</span></h2>
-    <p class="hint mono">scroll →</p>
+    <h2 use:sweep={{ delay: 120 }}>{site.titles.milestone.zh}</h2>
+    <span class="en mono">{site.titles.milestone.en}</span>
   </div>
 
-  <div class="viewport" bind:this={viewport}>
-    <div class="track" bind:this={track}>
-      {#each cards as card, i}
-        {#if card.kind === 'year'}
-          <article class="m-card card" style:--i={i}>
-            <span class="year gradient-text">{card.year}</span>
-            <div class="line"></div>
-            <ul>
-              {#each card.records as r}
-                <li>
-                  <span class="medal" class:gold={String(r.order) === '1'}>
-                    <Icon name={String(r.order) === '1' ? 'trophy' : 'medal'} size={22} />
-                  </span>
-                  {#if r.link}
-                    <a href={r.link} target="_blank" rel="noopener">{r.title}<b>{r.suffix}</b>
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                    </a>
-                  {:else}
-                    <span>{r.title}<b>{r.suffix}</b></span>
-                  {/if}
-                </li>
-              {/each}
-            </ul>
-            <span class="idx mono">{String(i + 1).padStart(2, '0')}</span>
-          </article>
+  <div class="stage" bind:this={stage}>
+    <img class="photo" bind:this={photo} src="/images/bg/milestone-bg.jpg" alt="" aria-hidden="true" />
+    <div class="veil" aria-hidden="true"></div>
+
+    <svg class="ridge-svg" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ridge" bind:this={ridge} d={RIDGE} vector-effect="non-scaling-stroke" />
+    </svg>
+
+    {#each items as it, i}
+      <div
+        class="stem"
+        style:left="{(it.x / 1440) * 100}%; top: {(it.dy / 640) * 100}%; height: {((it.ry - it.dy) / 640) * 100}%"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="stop"
+        class:future={it.future}
+        style:left="{(it.x / 1440) * 100}%; top: {(it.dy / 640) * 100}%"
+        use:reveal={{ delay: 140 + i * 110 }}
+      >
+        <div class="dot" aria-hidden="true">
+          {#if it.future}<span class="flag"><Icon name="flag" size={15} strokeWidth={1.8} /></span>{/if}
+        </div>
+        <span class="year">{it.year}</span>
+        {#if it.future}
+          <p class="tbd">敬请期待<span class="cursor">▌</span></p>
+          <p class="tbd-en mono">TO BE CONTINUED</p>
         {:else}
-          <article class="m-card future card">
-            <span class="year future-year">未来</span>
-            <div class="line"></div>
-            <p class="tbd">敬请期待<span class="cursor">▌</span></p>
-            <p class="tbd-en mono">TO BE CONTINUED</p>
-            <span class="idx mono">∞</span>
-          </article>
+          <ul>
+            {#each it.records as r}
+              <li>
+                <span class="medal" class:gold={String(r.order) === '1'}>
+                  <Icon name={String(r.order) === '1' ? 'trophy' : 'medal'} size={16} />
+                </span>
+                {#if r.link}
+                  <a href={r.link} target="_blank" rel="noopener">{r.title}<b>{r.suffix}</b>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                {:else}
+                  <span class="txt">{r.title}<b>{r.suffix}</b></span>
+                {/if}
+              </li>
+            {/each}
+          </ul>
         {/if}
-      {/each}
-    </div>
+      </div>
+    {/each}
   </div>
-
-  <div class="progress container"><div class="bar" bind:this={bar}></div></div>
 </section>
 
 <style>
-  .milestones {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    padding: 90px 0 70px;
+  .milestones { position: relative; padding: 100px 0 40px; overflow: hidden; }
+
+  .head { text-align: center; margin-bottom: 46px; }
+  .head h2 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: 0.06em; margin-top: 14px; }
+  .head .en {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 0.34em;
+    color: var(--faint);
+    text-transform: uppercase;
   }
-  .bg {
+  @media (min-width: 1920px) { .head h2 { font-size: 54px; } }
+
+  .stage { position: relative; width: 100%; aspect-ratio: 1440 / 640; min-height: 480px; overflow: hidden; }
+  .photo {
     position: absolute;
-    inset: -4% -10%;
-    width: 120%;
-    height: 108%;
-    opacity: 0.55;
+    inset: -12% 0;
+    width: 100%;
+    height: 124%;
+    object-fit: cover;
+    object-position: 50% 70%;
+    filter: grayscale(1) brightness(0.55) contrast(1.08);
+    opacity: 0.65;
     will-change: transform;
   }
-  .bg svg { width: 100%; height: 100%; }
-  .contours path, .contours circle {
-    fill: none;
-    stroke: var(--line-strong);
-    stroke-width: 1;
-    opacity: 0.6;
-  }
-  .contours .dash { stroke-dasharray: 3 8; }
+  :global([data-theme='light']) .photo { filter: grayscale(1) brightness(1.35) contrast(0.92); opacity: 0.35; }
   .veil {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, var(--bg-0) 0%, rgba(var(--veil), 0.55) 26%, rgba(var(--veil), 0.55) 74%, var(--bg-0) 100%),
-      radial-gradient(ellipse 70% 60% at 50% 50%, transparent, rgba(var(--veil), 0.5));
+      linear-gradient(180deg, var(--bg-0) 0%, rgba(var(--veil), 0.25) 22%, rgba(var(--veil), 0.25) 78%, var(--bg-0) 100%),
+      radial-gradient(ellipse 60% 55% at 50% 60%, color-mix(in srgb, var(--blue) 7%, transparent), transparent 75%);
   }
 
-  .head {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: baseline;
-    gap: 26px;
-    flex-wrap: wrap;
-    margin-bottom: 52px;
-  }
-  .head h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: 0.05em; }
-  .head .en {
-    margin-left: 18px;
-    font-size: 12px;
-    letter-spacing: 0.3em;
-    color: var(--faint);
-    text-transform: uppercase;
-  }
-  .hint { margin-left: auto; font-size: 12px; letter-spacing: 0.24em; color: var(--faint); }
-
-  .viewport { position: relative; z-index: 2; overflow: hidden; padding: 10px 0 30px; }
-  .track {
-    display: flex;
-    gap: 28px;
-    width: max-content;
-    padding-inline: max(24px, calc((100vw - var(--container)) / 2));
-    will-change: transform;
+  .ridge-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ridge {
+    fill: none;
+    stroke: var(--warm);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--warm) 45%, transparent));
   }
 
-  .m-card {
-    position: relative;
-    width: 400px;
-    flex-shrink: 0;
-    padding: 40px 36px 34px;
-    min-height: 360px;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(165deg, var(--card-a), var(--card-b));
+  .stem {
+    position: absolute;
+    width: 2px;
+    translate: -50% 0;
+    transform-origin: 50% 100%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--warm) 75%, transparent), color-mix(in srgb, var(--warm) 22%, transparent));
   }
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--warm);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--warm) 22%, transparent), 0 0 14px color-mix(in srgb, var(--warm) 60%, transparent);
+  }
+  .flag {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    color: var(--warm);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--warm) 50%, transparent));
+  }
+
+  .stop { position: absolute; padding-left: 18px; max-width: 260px; }
   .year {
+    display: block;
     font-family: var(--font-display);
-    font-size: 76px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 12px;
+    text-shadow: 0 2px 18px rgba(var(--veil), 0.9);
   }
-  .line {
-    height: 1px;
-    margin: 26px 0 24px;
-    background: linear-gradient(90deg, var(--line-strong), transparent);
-  }
-  .m-card ul { display: flex; flex-direction: column; gap: 18px; }
-  .m-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.65; }
-  .medal {
-    display: inline-flex;
-    margin-top: 2px;
-    color: var(--muted);
-  }
+  .stop ul { display: flex; flex-direction: column; gap: 10px; }
+  .stop li { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; line-height: 1.6; text-shadow: 0 1px 10px rgba(var(--veil), 0.95), 0 0 4px rgba(var(--veil), 0.8); }
+  .medal { display: inline-flex; margin-top: 3px; color: var(--muted); }
   .medal.gold {
     color: var(--warm);
     filter: drop-shadow(0 0 8px color-mix(in srgb, var(--warm) 35%, transparent));
   }
-  .m-card li a, .m-card li span { color: color-mix(in srgb, var(--ink) 85%, transparent); }
-  .m-card li a { transition: color 0.25s; display: inline; }
-  .m-card li a:hover { color: var(--ice); }
-  .m-card li a svg { display: inline-block; vertical-align: -1px; margin-left: 4px; opacity: 0.6; }
-  .m-card li b { color: var(--warm); font-weight: 600; margin-left: 6px; }
-  .idx {
-    position: absolute;
-    right: 26px;
-    bottom: 20px;
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: color-mix(in srgb, var(--faint) 50%, transparent);
-  }
+  .stop li a, .stop li .txt { color: color-mix(in srgb, var(--ink) 88%, transparent); }
+  .stop li a { transition: color 0.25s; }
+  .stop li a:hover { color: var(--ice); }
+  .stop li a svg { display: inline-block; vertical-align: -1px; margin-left: 4px; opacity: 0.6; }
+  .stop li b { color: var(--warm); font-weight: 600; margin-left: 6px; }
 
-  .future { border-style: dashed; border-color: color-mix(in srgb, var(--muted) 25%, transparent); }
-  .future-year {
+  .future .year {
     color: transparent;
-    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--muted) 50%, transparent);
-    font-size: 64px;
+    -webkit-text-stroke: 1.2px color-mix(in srgb, var(--muted) 60%, transparent);
   }
-  .tbd { font-size: 20px; color: var(--muted); letter-spacing: 0.1em; }
+  .tbd { font-size: 16px; color: var(--muted); letter-spacing: 0.1em; }
   .cursor { color: var(--teal); animation: blink 1.1s steps(2) infinite; margin-left: 4px; }
   @keyframes blink { 50% { opacity: 0; } }
-  .tbd-en { margin-top: 10px; font-size: 11px; letter-spacing: 0.3em; color: var(--faint); }
-
-  .progress {
-    position: relative;
-    z-index: 2;
-    height: 2px;
-    background: color-mix(in srgb, var(--muted) 10%, transparent);
-    border-radius: 2px;
-    margin-top: 14px;
-  }
-  .bar {
-    height: 100%;
-    width: 100%;
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 35%, transparent), var(--blue));
-    border-radius: 2px;
-  }
+  .tbd-en { margin-top: 8px; font-size: 11px; letter-spacing: 0.3em; color: var(--faint); }
 
   @media (min-width: 1920px) {
-    .m-card { width: 470px; min-height: 400px; padding: 48px 44px 40px; }
-    .year { font-size: 92px; }
-    .m-card li { font-size: 16.5px; }
-    .track { gap: 36px; }
+    .stage { min-height: 620px; }
+    .year { font-size: 36px; }
+    .stop { max-width: 320px; padding-left: 22px; }
+    .stop li { font-size: 16px; }
   }
 
   @media (max-width: 899px) {
-    .milestones { min-height: 0; padding: 80px 0 40px; }
-    .hint, .progress { display: none; }
-    .viewport { overflow: visible; }
-    .track {
-      flex-direction: column;
-      width: auto;
-      padding-inline: 24px;
-      gap: 20px;
-    }
-    .m-card { width: 100%; min-height: 0; }
-    .year { font-size: 56px; }
+    .milestones { padding: 80px 0 20px; }
+    .stage { aspect-ratio: auto; min-height: 0; padding: 34px 24px 10px; display: flex; flex-direction: column; gap: 30px; }
+    .photo { inset: 0; height: 100%; opacity: 0.3; }
+    .ridge-svg, .stem { display: none; }
+    .dot { translate: 0 -50%; top: 12px; width: 10px; height: 10px; }
+    .flag { left: 8px; bottom: 6px; }
+    .stop { position: relative; left: auto !important; top: auto !important; padding-left: 26px; max-width: none; }
+    .year { font-size: 26px; margin-bottom: 8px; }
   }
 </style>

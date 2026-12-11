@@ -65,7 +65,7 @@ esa deploy -e production                              # 读取 esa.toml
 - 新版验收通过后：给 ESA 站点加回 `nu1l.com/*`、`www.nu1l.com/*` 两条路由即切换主页，
   无需改 DNS（`esa route add -r "nu1l.com/*" -s nu1l.com`）。
 
-## 设计要点（v5）
+## 设计要点（v6）
 
 - 背景全纯前端：canvas 星云/星野 + 旋转线框地球（`SpaceCanvas.svelte`），里程碑等高线 SVG，无视频文件
 - **碳黑 + 磷光绿** security-ops 配色：`--acc #00e599` 主色、`--cy #00b3ff` 冷青辅色、
@@ -80,6 +80,10 @@ esa deploy -e production                              # 读取 esa.toml
 - 视差滚动（GSAP 分层 scrub + 鼠标视差）、动态遮罩（`use:sweep` 标题扫光、地球径向遮罩、marquee 边缘遮罩）
 - logo 出现于导航 / hero / 页脚（素材来自 `static/images/`）
 - 战绩页不放趋势图/占比环（评审反馈移除），数据以时间线 + 年份 rail 呈现
+- **v6 参照旧站重做里程碑/战绩**：里程碑 = 上升山脊折线（琥珀色自身透明度渐变描线，滚动 draw-on）
+  叠灰度处理的雪山图（`static/images/bg/milestone-bg.jpg`），年份为脊上节点 + 竖茎 + 山顶旗；
+  战绩 = 开放式居中时间线（无卡片盒）：同心圆节点 + 单色横向渐隐分隔线 + 三角勾线条目，
+  冠军琥珀色文字；战绩页面板/年份 rail 去盒改开放布局
 
 ## 数据维护
 
