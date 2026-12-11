@@ -65,7 +65,7 @@ esa deploy -e production                              # 读取 esa.toml
 - 新版验收通过后：给 ESA 站点加回 `nu1l.com/*`、`www.nu1l.com/*` 两条路由即切换主页，
   无需改 DNS（`esa route add -r "nu1l.com/*" -s nu1l.com`）。
 
-## 设计要点（v6）
+## 设计要点（v7）
 
 - 背景全纯前端：canvas 星云/星野 + 旋转线框地球（`SpaceCanvas.svelte`），里程碑等高线 SVG，无视频文件
 - **碳黑 + 磷光绿** security-ops 配色：`--acc #00e599` 主色、`--cy #00b3ff` 冷青辅色、
@@ -82,8 +82,12 @@ esa deploy -e production                              # 读取 esa.toml
 - 战绩页不放趋势图/占比环（评审反馈移除），数据以时间线 + 年份 rail 呈现
 - **v6 参照旧站重做里程碑/战绩**：里程碑 = 上升山脊折线（琥珀色自身透明度渐变描线，滚动 draw-on）
   叠灰度处理的雪山图（`static/images/bg/milestone-bg.jpg`），年份为脊上节点 + 竖茎 + 山顶旗；
-  战绩 = 开放式居中时间线（无卡片盒）：同心圆节点 + 单色横向渐隐分隔线 + 三角勾线条目，
-  冠军琥珀色文字；战绩页面板/年份 rail 去盒改开放布局
+  战绩页面板/年份 rail 去盒改开放布局
+- **v7 战绩首页改 scrollytelling**（2025/26 编辑式 pinned-section 范式）：左列 sticky 巨型年份
+  odometer 数字滚轮（ScrollTrigger 章节切换驱动）+ 战绩/冠军统计 + 可点击年份进度 rail；
+  右列 editorial ledger：编号 + 赛事 + 名次的发丝线行列表，hover 单色扫光；移动端年份章节头 sticky。
+  注意：祖先 `overflow:hidden` 会失效 sticky（用 `overflow:clip`）；Chromium 的
+  `background-clip:text` 不绘制变换后代内的文字（渐变 clip 放在数字 glyph 自身）
 
 ## 数据维护
 

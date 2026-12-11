@@ -90,7 +90,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.75;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip (not hidden) so position:sticky descendants keep working */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background 0.5s, color 0.5s;
